@@ -68,4 +68,4 @@ React, Vite, Tailwind CSS, Vitest, HTML Canvas, Kiro (specs, steering, hooks).
 ## Links
 - Live demo: [jingfeng-code.github.io/compass-qimen-divination](https://jingfeng-code.github.io/compass-qimen-divination/)
 - Repository: [github.com/JingFeng-code/compass-qimen-divination](https://github.com/JingFeng-code/compass-qimen-divination) (public, MIT license, `.kiro/` folder included)
-- Demo video: a 2:45 MP4 is included with the submission files.
+- Demo video: [compass-qimen-divination-demo.mp4](https://github.com/JingFeng-code/compass-qimen-divination/raw/main/docs/compass-qimen-divination-demo.mp4) (2:50, 1080p, English narration and captions; file at `docs/compass-qimen-divination-demo.mp4`)

@@ -1,5 +1,9 @@
 # Demo video script (about 2:45, hard limit 3:00)
 
+The finished recording is `docs/compass-qimen-divination-demo.mp4` (2:49.76, 1920x1080, English narration and captions). It uses the live app and the public GitHub pages. It was recorded on commit `6a36210` on 2026-12-02.
+
+Use the script below if you want to re-record it yourself.
+
 Record at 1080p. Use the English interface. Keep the browser zoom at 100%. Move the mouse slowly. Judges do not have to watch past three minutes, so put the strongest moments early.
 
 | Time | Show | Say (short) |
