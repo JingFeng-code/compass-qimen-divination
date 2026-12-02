@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run tests when the engine or slip data changes",
+  "description": "The chart must stay deterministic and the slip library complete. Re-run the test suite whenever engine, cipher, data or i18n files are saved.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/qimen/*.js", "src/i18n.jsx", "src/share.js"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A core logic file was just saved. Run `npm run test`. If a test fails, fix the code (not the test) unless the test is wrong, then run it again. Report only failures or a one-line pass."
+  }
+}

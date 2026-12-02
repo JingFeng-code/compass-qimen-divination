@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Keep English and Chinese strings in step",
+  "description": "When a component changes, check that no user-facing string was hard-coded instead of going through t('key').",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/components/*.jsx", "src/App.jsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A component was just saved. Look for user-facing text that is hard-coded in one language instead of coming from `t('key')` in src/i18n.jsx (slip verses, slip titles, seal text and Chinese gate characters are allowed to stay Chinese). If you find any, move it into both the `en` and `zh` dictionaries."
+  }
+}

@@ -1,0 +1,558 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, #2a1e11 0%, #17110a 55%, #100c07 100%) fixed;
+  color: #e8dcc0;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  min-height: 100vh;
+}
+
+.font-brush { font-family: "Ma Shan Zheng", "Noto Serif TC", "KaiTi", "DFKai-SB", serif; }
+
+/* 背景暗紋：同心圓環 + 八卦，極慢旋轉 */
+body::before {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 44%;
+  width: min(130vw, 1150px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.2'%3E%3Ccircle cx='400' cy='400' r='380'/%3E%3Ccircle cx='400' cy='400' r='330' stroke-dasharray='2 8'/%3E%3Ccircle cx='400' cy='400' r='250'/%3E%3Ccircle cx='400' cy='400' r='170' stroke-dasharray='6 6'/%3E%3Cpath d='M400 20V780M20 400H780M131 131L669 669M669 131L131 669'/%3E%3C/g%3E%3Cg fill='%23c9a24a' font-size='38' text-anchor='middle' font-family='serif'%3E%3Ctext x='400' y='122'%3E%E2%98%B0%3C/text%3E%3Ctext x='605' y='207'%3E%E2%98%B1%3C/text%3E%3Ctext x='690' y='412'%3E%E2%98%B2%3C/text%3E%3Ctext x='605' y='617'%3E%E2%98%B3%3C/text%3E%3Ctext x='400' y='702'%3E%E2%98%B4%3C/text%3E%3Ctext x='195' y='617'%3E%E2%98%B5%3C/text%3E%3Ctext x='110' y='412'%3E%E2%98%B6%3C/text%3E%3Ctext x='195' y='207'%3E%E2%98%B7%3C/text%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  animation: bg-spin 420s linear infinite;
+}
+@keyframes bg-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+#root { position: relative; z-index: 1; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+
+/* ============================================================
+   古老紙質感籤紙（SVG 雜訊紋理 + 茶漬泛黃 + 毛邊 + 厚紙陰影）
+   ============================================================ */
+.paper-slip {
+  --ink: #33230e;
+  position: relative;
+  background-color: #e3d2a4;
+  background-image:
+    /* SVG turbulence 紙纖顆粒（混合於底色之上） */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42 0 0 0 0 0.31 0 0 0 0 0.14 0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),
+    /* 茶漬／泛黃暈染 */
+    radial-gradient(ellipse 16% 11% at 12% 8%, rgba(122, 74, 20, 0.22), transparent 70%),
+    radial-gradient(ellipse 13% 9% at 88% 78%, rgba(110, 66, 16, 0.26), transparent 70%),
+    radial-gradient(ellipse 8% 6% at 76% 14%, rgba(150, 104, 38, 0.20), transparent 70%),
+    radial-gradient(ellipse 10% 7% at 22% 82%, rgba(96, 58, 14, 0.18), transparent 70%),
+    /* 紙紋織理 */
+    repeating-linear-gradient(92deg, rgba(120, 88, 40, 0.05) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(1deg, rgba(120, 88, 40, 0.04) 0 3px, transparent 3px 8px),
+    /* 整體泛黃漸層 */
+    linear-gradient(165deg, #ecdcB2 0%, #e2cfa0 48%, #d3bc86 100%);
+  /* 毛邊裁形（微微不規則紙邊） */
+  clip-path: polygon(
+    0.9% 1.1%, 12% 0.4%, 26% 0.8%, 41% 0.2%, 57% 0.9%, 73% 0.3%, 88% 0.8%, 99.2% 1.2%,
+    99.6% 14%, 99.1% 30%, 99.8% 46%, 99.3% 63%, 99.7% 79%, 98.9% 92%,
+    98.8% 98.9%, 86% 99.5%, 70% 99.1%, 53% 99.7%, 38% 99.2%, 22% 99.6%, 9% 99.3%, 1.2% 98.8%,
+    0.4% 86%, 0.9% 71%, 0.3% 55%, 0.8% 39%, 0.2% 24%, 0.7% 11%
+  );
+  /* 裁形後用 drop-shadow 造厚度與落地影 */
+  filter: drop-shadow(0 2px 2px rgba(40, 22, 4, 0.35)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+  padding: 2.6rem 2.2rem 2.4rem;
+}
+
+/* 紙面整體做舊暗角 + 邊緣磨損 */
+.paper-slip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 26% at 0% 0%, rgba(72, 44, 12, 0.34), transparent 70%),
+    radial-gradient(ellipse 38% 28% at 100% 4%, rgba(72, 44, 12, 0.26), transparent 72%),
+    radial-gradient(ellipse 40% 32% at 100% 100%, rgba(62, 38, 10, 0.38), transparent 70%),
+    radial-gradient(ellipse 36% 27% at 2% 100%, rgba(62, 38, 10, 0.30), transparent 70%),
+    inset 0 0 30px rgba(96, 64, 24, 0.22);
+  box-shadow: inset 0 0 34px rgba(96, 64, 24, 0.26), inset 0 0 6px rgba(96, 64, 24, 0.2);
+}
+.paper-slip > * { position: relative; }
+
+/* 裝飾性內框（如印刷籤紙的框線） */
+.paper-slip .slip-frame {
+  border: 1.5px solid rgba(120, 74, 20, 0.55);
+  outline: 1px solid rgba(120, 74, 20, 0.3);
+  outline-offset: 3px;
+}
+
+.paper-slip .ink { color: #33230e; }
+.paper-slip .ink-soft { color: #5c4522; }
+.paper-slip .ink-seal { color: #8c2b1e; }
+.ink { color: #33230e; }
+.ink-soft { color: #5c4522; }
+
+/* 朱砂印章 */
+.cinnabar-seal {
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 3px solid rgba(150, 34, 24, 0.90);
+  border-radius: 6px;
+  color: #9e291b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-weight: 900;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  transform: rotate(6deg);
+  background: radial-gradient(circle at 32% 34%, rgba(160, 42, 28, 0.2), transparent 60%);
+  box-shadow: inset 0 0 7px rgba(150, 34, 24, 0.30), 0 1px 3px rgba(60, 12, 6, 0.25);
+  letter-spacing: 0.08em;
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' result='noise'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='noise' scale='2.6'/%3E%3C/filter%3E%3C/svg%3E") contrast(1.05);
+  padding: 2px;
+}
+
+/* ============================================================
+   八門專屬亮起效果（八種截然不同的色系與動態）
+   未選中之門 = .door-tile 基底（低調暗色）
+   ============================================================ */
+.door-tile {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease, color 0.4s ease, border-width 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(120, 90, 40, 0.25);
+  background: #1a150e;
+  color: rgba(232, 220, 192, 0.38);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- 開門：翡翠青綠 + 光波擴散（門戶敞開） ---- */
+.fx-kai-active {
+  color: #d9ffe8 !important;
+  border: 1.5px solid #57d695 !important;
+  background: linear-gradient(150deg, #0e2f20 0%, #124a2e 60%, #0d3a24 100%) !important;
+  animation: kai-wave 2.6s ease-out infinite;
+}
+.fx-kai-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(120, 255, 180, 0.75);
+  animation: kai-ripple 2.6s ease-out infinite;
+  pointer-events: none;
+}
+.fx-kai-active::before {
+  content: "";
+  position: absolute;
+  inset: 20% 30%;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(190, 255, 215, 0.55), rgba(110, 240, 170, 0.18) 55%, transparent 75%);
+  animation: kai-open 2.6s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: 50%;
+}
+@keyframes kai-open {
+  0%, 100% { transform: scale(0.7); opacity: 0.35; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+@keyframes kai-ripple {
+  0% { transform: scale(0.86); opacity: 0.9; }
+  70% { opacity: 0.15; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes kai-wave {
+  0%, 100% { box-shadow: 0 0 10px rgba(70, 230, 140, 0.5), inset 0 0 10px rgba(70, 230, 140, 0.25); }
+  50% { box-shadow: 0 0 26px rgba(70, 230, 140, 0.85), inset 0 0 16px rgba(70, 230, 140, 0.45); }
+}
+
+/* ---- 休門：深靛藍 + 緩慢深呼吸光暈與靜謐波紋 ---- */
+.fx-xiu-active {
+  color: #cfdcff !important;
+  border: 1.5px solid #4d6ec9 !important;
+  background: radial-gradient(ellipse 90% 80% at 50% 40%, #1c2c5e 0%, #0e1836 70%) !important;
+  animation: xiu-breathe 6s ease-in-out infinite;
+}
+.fx-xiu-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid rgba(120, 150, 240, 0.55);
+  animation: xiu-ripple 8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes xiu-ripple {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  60% { opacity: 0.12; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+@keyframes xiu-breathe {
+  0%, 100% { box-shadow: 0 0 8px rgba(90, 130, 235, 0.30), inset 0 0 14px rgba(20, 35, 90, 0.8); }
+  50% { box-shadow: 0 0 24px rgba(90, 130, 235, 0.75), inset 0 0 22px rgba(30, 50, 120, 0.5); }
+}
+
+/* ---- 生門：鮮明草綠 + 向上浮動生機光點 ---- */
+.fx-sheng-active {
+  color: #d3ffcc !important;
+  border: 1.5px solid #52c94a !important;
+  background: linear-gradient(0deg, #0c2a10 0%, #1a4d1e 100%) !important;
+  overflow: hidden;
+}
+.fx-sheng-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 2.5px at 22% 90%, rgba(190, 255, 170, 0.95), transparent 60%),
+    radial-gradient(circle 2px at 58% 96%, rgba(160, 255, 140, 0.9), transparent 60%),
+    radial-gradient(circle 2.5px at 80% 92%, rgba(200, 255, 185, 0.95), transparent 60%),
+    radial-gradient(circle 2px at 40% 95%, rgba(150, 240, 130, 0.85), transparent 60%),
+    radial-gradient(circle 2px at 68% 90%, rgba(180, 255, 160, 0.9), transparent 60%);
+  animation: sheng-rise 3.2s linear infinite;
+  pointer-events: none;
+}
+.fx-sheng-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 2px at 30% 88%, rgba(190, 255, 170, 0.85), transparent 60%),
+    radial-gradient(circle 2.5px at 74% 94%, rgba(170, 255, 150, 0.9), transparent 60%),
+    radial-gradient(circle 2px at 52% 90%, rgba(150, 240, 130, 0.8), transparent 60%);
+  animation: sheng-rise 3.2s linear infinite 1.6s;
+  pointer-events: none;
+}
+@keyframes sheng-rise {
+  0% { transform: translateY(46%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(-60%); opacity: 0; }
+}
+.fx-sheng-active { animation: sheng-glow 2.8s ease-in-out infinite; }
+@keyframes sheng-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(90, 235, 90, 0.45); }
+  50% { box-shadow: 0 0 24px rgba(90, 235, 90, 0.8); }
+}
+
+/* ---- 傷門：鮮赤紅 + 短促微震與紅光脈衝 ---- */
+.fx-shang-active {
+  color: #ffd9d2 !important;
+  border: 1.5px solid #d8402c !important;
+  background: linear-gradient(135deg, #3a0c06 0%, #57130a 55%, #2e0904 100%) !important;
+  animation: shang-jolt 0.55s steps(2, jump-none) infinite, shang-pulse 1.6s ease-in-out infinite;
+}
+@keyframes shang-jolt {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(0.7px, -0.7px); }
+}
+@keyframes shang-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 70, 45, 0.55); }
+  30% { box-shadow: 0 0 22px rgba(255, 70, 45, 0.95), inset 0 0 10px rgba(255, 110, 80, 0.35); }
+  45% { box-shadow: 0 0 12px rgba(255, 70, 45, 0.6); }
+}
+
+/* ---- 杜門：暗紫 + 門扉閉合的雙線邊框與內收光影 ---- */
+.fx-du-active {
+  color: #e3d4f5 !important;
+  border: 2.5px double #7b5cb0 !important;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, #241240 0%, #120722 75%) !important;
+  animation: du-clamp 6.5s ease-in-out infinite;
+}
+/* 兩扇暗幕由外向內反覆閉合 */
+.fx-du-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(16, 6, 34, 0.92), transparent 30%),
+    linear-gradient(270deg, rgba(16, 6, 34, 0.92), transparent 30%);
+  animation: du-close 6.5s ease-in-out infinite;
+}
+@keyframes du-close {
+  0%, 100% { transform: scaleX(0.28); opacity: 0.55; }
+  55% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes du-clamp {
+  0%, 100% { box-shadow: inset 0 0 22px rgba(12, 4, 28, 0.95), 0 0 10px rgba(130, 95, 200, 0.28); }
+  50% { box-shadow: inset 0 0 30px rgba(12, 4, 28, 1), 0 0 18px rgba(130, 95, 200, 0.5); }
+}
+
+/* ---- 景門：暖金亮橘 + 燭火明暗起伏 ---- */
+.fx-jing-active {
+  color: #ffe9bd !important;
+  border: 1.5px solid #e8b83a !important;
+  background: radial-gradient(ellipse 85% 75% at 50% 32%, #6b4a10 0%, #3d2a08 60%, #2a1c05 100%) !important;
+  animation: jing-flicker 2.2s ease-in-out infinite;
+}
+@keyframes jing-flicker {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 200, 80, 0.5), inset 0 0 10px rgba(255, 220, 130, 0.22); }
+  22% { box-shadow: 0 0 26px rgba(255, 200, 80, 0.9), inset 0 0 18px rgba(255, 225, 140, 0.4); }
+  41% { box-shadow: 0 0 9px rgba(255, 200, 80, 0.42); }
+  58% { box-shadow: 0 0 22px rgba(255, 200, 80, 0.78), inset 0 0 14px rgba(255, 220, 130, 0.32); }
+  76% { box-shadow: 0 0 14px rgba(255, 200, 80, 0.5); }
+}
+
+/* ---- 死門：冷銀灰 + 灰燼沉降、下沉光帶與收斂脈衝 ---- */
+.fx-si-active {
+  color: #d7dce4 !important;
+  border: 1.5px solid #8b93a3 !important;
+  background: linear-gradient(180deg, #2c303a 0%, #1b1e25 55%, #101216 100%) !important;
+  filter: saturate(0.55);
+  animation: si-pulse 4.5s ease-in-out infinite;
+}
+/* 第一組：下沉的灰燼微粒 + 同步下沉的冷光帶 */
+.fx-si-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(185, 195, 215, 0.10) 47%, rgba(185, 195, 215, 0.14) 50%, rgba(185, 195, 215, 0.10) 53%, transparent 100%),
+    radial-gradient(circle 2.5px at 24% 4%, rgba(214, 222, 236, 0.85), transparent 60%),
+    radial-gradient(circle 2px at 60% 1%, rgba(190, 198, 214, 0.75), transparent 60%),
+    radial-gradient(circle 2.5px at 80% 6%, rgba(214, 222, 236, 0.8), transparent 60%),
+    radial-gradient(circle 2px at 42% 3%, rgba(172, 180, 196, 0.7), transparent 60%),
+    radial-gradient(circle 2px at 70% 9%, rgba(214, 222, 236, 0.6), transparent 60%);
+  animation: si-fall 5.5s linear infinite;
+}
+/* 第二組：錯開半週期的沉降微粒 */
+.fx-si-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle 2px at 32% 5%, rgba(200, 208, 224, 0.7), transparent 60%),
+    radial-gradient(circle 2.5px at 76% 2%, rgba(190, 198, 214, 0.75), transparent 60%),
+    radial-gradient(circle 2px at 52% 7%, rgba(172, 180, 196, 0.65), transparent 60%),
+    radial-gradient(circle 2.5px at 14% 8%, rgba(214, 222, 236, 0.6), transparent 60%);
+  animation: si-fall 5.5s linear infinite 2.75s;
+}
+@keyframes si-fall {
+  0% { transform: translateY(-55%); opacity: 0; }
+  12% { opacity: 1; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(115%); opacity: 0; }
+}
+@keyframes si-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(150, 162, 184, 0.40), inset 0 0 18px rgba(0, 0, 0, 0.85);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(178, 190, 212, 0.65), inset 0 0 32px rgba(10, 12, 18, 0.95),
+      inset 0 8px 14px rgba(175, 185, 205, 0.14);
+  }
+}
+
+/* ---- 驚門：亮琥珀電光黃 + 快速閃動與邊緣微顫 ---- */
+.fx-jing2-active {
+  color: #fff6c9 !important;
+  border: 1.5px solid #f5c423 !important;
+  background: linear-gradient(140deg, #4d3805 0%, #6e5008 50%, #4d3805 100%) !important;
+  animation: jing2-flash 0.9s ease-in-out infinite, jing2-edges 1.8s ease-in-out infinite;
+}
+.fx-jing2-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 240, 160, 0.35) 48%, transparent 62%);
+  background-size: 240% 100%;
+  animation: jing2-sweep 1.15s linear infinite;
+  pointer-events: none;
+}
+@keyframes jing2-sweep {
+  0% { background-position: 130% 0; }
+  100% { background-position: -130% 0; }
+}
+@keyframes jing2-flash {
+  0%, 100% { box-shadow: 0 0 9px rgba(255, 210, 70, 0.55); }
+  18% { box-shadow: 0 0 26px rgba(255, 220, 90, 0.95), inset 0 0 10px rgba(255, 235, 150, 0.35); }
+  36% { box-shadow: 0 0 7px rgba(255, 210, 70, 0.4); }
+}
+@keyframes jing2-edges {
+  0%, 100% { transform: skewX(0deg); }
+  25% { transform: skewX(0.35deg); }
+  75% { transform: skewX(-0.35deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-kai-active, .fx-xiu-active, .fx-sheng-active, .fx-shang-active,
+  .fx-du-active, .fx-jing-active, .fx-jing2-active, .fx-si-active {
+    animation: none !important;
+  }
+  .fx-sheng-active::before, .fx-sheng-active::after,
+  .fx-kai-active::after, .fx-jing2-active::after,
+  .fx-si-active::before, .fx-si-active::after,
+  .fx-xiu-active::after, .fx-du-active::before {
+    animation: none !important;
+    opacity: 0.4;
+  }
+}
+
+/* ============================================================
+   v2.0 介面質感：面板、按鈕、輸入框、九宮盤、量表、動態
+   ============================================================ */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(44, 33, 20, 0.92), rgba(26, 20, 12, 0.95));
+  border: 1px solid rgba(201, 162, 74, 0.32);
+  border-radius: 10px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), inset 0 0 0 3px rgba(18, 13, 8, 0.9), inset 0 0 0 4px rgba(201, 162, 74, 0.13);
+}
+.panel::before, .panel::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(220, 178, 84, 0.75);
+  pointer-events: none;
+}
+.panel::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.panel::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+
+.cinnabar-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #b3382a, #8c2417);
+  border: 1px solid #d9a441;
+  color: #ffe9b8;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(180, 56, 40, 0.45), inset 0 1px 0 rgba(255, 200, 160, 0.35);
+}
+
+.field {
+  background: #19130b;
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  border-radius: 6px;
+  color: #efe3c4;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:focus { outline: none; border-color: #e0b858; box-shadow: 0 0 0 2px rgba(224, 184, 88, 0.25); }
+.field::placeholder { color: rgba(232, 220, 192, 0.35); }
+
+/* 朱砂印章按鈕（主要動作） */
+.btn-seal {
+  background: linear-gradient(180deg, #b8392b 0%, #8a2316 100%);
+  color: #ffe9b8;
+  border: 1px solid #d9a441;
+  border-radius: 8px;
+  font-weight: 900;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(60, 10, 4, 0.55), inset 0 1px 0 rgba(255, 200, 160, 0.35), 0 4px 12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s, filter 0.2s;
+}
+.btn-seal:hover:not(:disabled) { filter: brightness(1.13); }
+.btn-seal:active:not(:disabled) { transform: translateY(1px); }
+.btn-seal:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* 木牌按鈕（複製） */
+.btn-wood {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #62431f, #3b2713);
+  color: #f6e1a6;
+  border: 1px solid #b88a3c;
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  box-shadow: inset 0 0 0 2px rgba(20, 12, 4, 0.7), inset 0 0 0 3px rgba(184, 138, 60, 0.32), 0 4px 12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s, filter 0.2s;
+}
+.btn-wood:hover { filter: brightness(1.15); }
+.btn-wood:active { transform: translateY(1px); }
+
+.btn-ghost {
+  color: #d9c48f;
+  background: rgba(30, 22, 12, 0.6);
+  border: 1px solid rgba(201, 162, 74, 0.4);
+  border-radius: 8px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: #e0b858; background: rgba(60, 44, 20, 0.7); }
+
+/* 九宮盤 */
+.palace {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border-radius: 8px;
+  padding: 0.25rem;
+  min-width: 0;
+}
+.palace-gua, .palace-name, .palace-q { position: relative; z-index: 1; }
+.palace-gua { font-size: 0.62rem; opacity: 0.7; letter-spacing: 0.08em; }
+.palace-name { font-size: clamp(1.5rem, 6.5vw, 2.1rem); line-height: 1.1; }
+.palace-q { font-size: 0.62rem; opacity: 0.75; }
+.palace-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(240, 200, 100, 0.92);
+  color: #14100c;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 15px;
+}
+.palace-facing { outline: 1.5px dashed rgba(240, 200, 110, 0.75); outline-offset: -4px; }
+.scan-hit {
+  transition-duration: 0.05s !important;
+  border-color: #f0c96a !important;
+  background: #4a3414 !important;
+  color: #ffe9b0 !important;
+  box-shadow: 0 0 18px rgba(240, 200, 110, 0.8), inset 0 0 12px rgba(240, 200, 110, 0.4) !important;
+}
+.board-center {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.3rem;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 74, 0.5);
+  background: radial-gradient(circle at 50% 40%, #3c2c15, #1a130a);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.8), 0 0 12px rgba(201, 162, 74, 0.15);
+  color: #e9c46a;
+}
+.taiji-slow { display: inline-block; animation: taiji-spin 24s linear infinite; }
+.taiji-fast { display: inline-block; animation: taiji-spin 1.1s linear infinite; }
+@keyframes taiji-spin { to { transform: rotate(360deg); } }
+
+.gauge-cell { animation: gauge-in 0.45s ease-out both; }
+@keyframes gauge-in {
+  from { opacity: 0; transform: scaleY(0.2); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, .taiji-slow, .taiji-fast, .gauge-cell { animation: none !important; }
+}

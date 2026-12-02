@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Check slip tension when slips are edited",
+  "description": "Every slip must carry a big direction and a small suspicion point, so it never reads as plain good news.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/qimen/data.js"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The slip library changed. For each edited slip, confirm the `trend` text matches the gates in `doorList` (auspicious gates read hopeful, unlucky gates read warning) and the `suspicion` text names a concrete doubtful detail, test or guard. Confirm every gate still has at least 2 slips and every id has an English title in POEM_TITLE_EN."
+  }
+}
