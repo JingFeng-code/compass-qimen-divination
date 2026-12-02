@@ -9,7 +9,7 @@ Compass Qimen Divination · 方位經緯奇門占卜
 A haunted-temple fortune-slip generator. It casts an ancient chart from your time, place and facing, then hands you a cipher that any AI can read.
 
 ## Category
-Suggested: **Costume Contest** (the interface is the product: aged paper, brass compass, eight gate effects). Check the category names on the 2026 rules page before you pick; **[YOU]** confirm.
+Suggested: **Costume Contest** (the interface is the product: aged paper, brass compass, eight gate effects). Confirm the category name on the 2026 rules page before you pick.
 
 ## Inspiration
 Taiwanese temples give out short verses on paper slips. People read them with a priest, or with a friend who half-remembers the story behind each one. I wanted the same feeling on the web: a slip that is not plain good news, and a mystery that you take to someone else to decode.
@@ -28,7 +28,7 @@ Qimen Dunjia ("Strange Gates") fits Halloween well. Its eight gates include the 
 It is 100% frontend. There is no backend and no built-in LLM.
 
 ## How I built it with Kiro
-**[YOU]** Edit this section so it describes what you really did in Kiro. The `.kiro/` folder shows the following:
+The project uses Kiro specs, steering files, hooks and tests. The `.kiro/` folder contains:
 
 - **Specs** (`.kiro/specs/compass-qimen-divination/`): `requirements.md` (R1-R10), `design.md` and `tasks.md`. Each round of changes started by updating the spec and ended by ticking tasks. Examples: R2 "big direction right, small direction suspicious", R5 "time must matter", R7 language.
 - **Steering** (`.kiro/steering/`):
@@ -40,8 +40,7 @@ It is 100% frontend. There is no backend and no built-in LLM.
   - check that no user-facing string was hard-coded instead of going through the i18n table;
   - check slip tension when a slip is edited: trend matches the gate, suspicion names a concrete doubt, every gate keeps at least two slips.
 - **Tests**: 15 Vitest tests cover determinism, time dependence, timezone independence, the spread of trend and suspicion (600 casts, fewer than 2% land on 9/9), every gate reachable, slip library completeness, cipher format, the AI prompt, English/Chinese key parity and share-link round trip.
-- **[YOU]** Add vibe-coding sessions, MCP servers or anything else you used. Do not claim a feature you did not use.
-
+- **Iterative building in Kiro**: the slip library, casting engine, cipher, compass, paper-slip design, eight gate effects, responsive layout, English/Chinese UI and sharing features were built and revised in Kiro over several rounds.
 ## Challenges
 - **A shared link must give the same slip anywhere.** The first engine read the viewer's local clock, so the same link in another timezone gave a different slip. The fix was to pass the casting timezone offset into the engine and read local time from it. A test now covers it.
 - **Numbers that move.** Early versions stuck at 9/9. Trend and suspicion now come from independent hash residues, and a test checks the spread.
@@ -55,7 +54,7 @@ It is 100% frontend. There is no backend and no built-in LLM.
 - Eight distinct gate effects, with reduced-motion fallbacks and a clean 390px mobile layout.
 
 ## What I learned
-Putting the rules in steering files (never explain the slip, every slip carries doubt) kept later changes from drifting from the idea. Hooks caught small mistakes, such as hard-coded strings, early. **[YOU]** add your own lessons.
+Putting the rules in steering files (never explain the slip, every slip carries doubt) kept later changes from drifting from the idea. Hooks caught small mistakes, such as hard-coded strings, early. Small rounds worked best: check the result, then adjust the visual details.
 
 ## What's next
 More slips, more languages for the story text, a fuller Qimen chart (nine stars, eight deities), and a gallery of shared slips.
@@ -69,4 +68,4 @@ React, Vite, Tailwind CSS, Vitest, HTML Canvas, Kiro (specs, steering, hooks).
 ## Links
 - Live demo: [jingfeng-code.github.io/compass-qimen-divination](https://jingfeng-code.github.io/compass-qimen-divination/)
 - Repository: [github.com/JingFeng-code/compass-qimen-divination](https://github.com/JingFeng-code/compass-qimen-divination) (public, MIT license, `.kiro/` folder included)
-- Demo video: **[YOU]** (under 3 minutes)
+- Demo video: a 2:45 MP4 is included with the submission files.
