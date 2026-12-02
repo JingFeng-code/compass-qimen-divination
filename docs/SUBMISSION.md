@@ -67,6 +67,6 @@ The chart is a simplified Qimen Dunjia built for entertainment. It is not a full
 React, Vite, Tailwind CSS, Vitest, HTML Canvas, Kiro (specs, steering, hooks).
 
 ## Links
-- Live demo: **[YOU]** (GitHub Pages URL)
-- Repository: **[YOU]** (public, MIT license, `.kiro/` folder included)
+- Live demo: [jingfeng-code.github.io/compass-qimen-divination](https://jingfeng-code.github.io/compass-qimen-divination/)
+- Repository: [github.com/JingFeng-code/compass-qimen-divination](https://github.com/JingFeng-code/compass-qimen-divination) (public, MIT license, `.kiro/` folder included)
 - Demo video: **[YOU]** (under 3 minutes)

@@ -17,7 +17,7 @@ npm run test     # 15 unit tests
 npm run build    # static site in dist/
 ```
 
-Live demo: _add your GitHub Pages link here after the first deploy_.
+Live demo: [jingfeng-code.github.io/compass-qimen-divination](https://jingfeng-code.github.io/compass-qimen-divination/)
 
 ## How it works
 
