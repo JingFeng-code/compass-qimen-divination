@@ -80,3 +80,6 @@ Layers, all CSS, transform and opacity only: `.night-smoke` (two fixed wisps beh
 
 ## Honest scope
 The chart is a simplified Qimen Dunjia built for entertainment. It uses eight gates, nine stars and eight deities by simple index rules. It does not compute the full heaven, earth and human plates.
+
+### R16 extension: stronger haunting and talismans
+Components: src/components/Night.jsx (smoke wisps, ground mist, spirit lights, hanging talismans, side spirit lanterns, all fixed and pointer-events none) and src/components/Talisman.jsx (inline SVG yellow paper strip, a torn variant, a small seal stamp, a bagua ring). Panels are slightly translucent so smoke shows through. Budget of animated elements: 3 smoke, 1 mist, 8 spirit lights, 4 lanterns (sway or flicker), 4 talismans, 1 vignette. Mobile hides the side lanterns and two talismans. Reduced motion freezes every layer in place at a visible opacity.

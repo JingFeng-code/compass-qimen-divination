@@ -21,3 +21,5 @@ A Taiwanese temple and a fortune-teller's consultation room. Warm incense, vermi
 
 ## Language
 English is the default UI language, with a Chinese toggle at the top right. The slip verses, slip titles, seal text and the Chinese gate characters stay in Chinese in both modes. Each slip has an English title. Star and deity names are shown in Chinese with an English gloss in English mode.
+
+The haunting must be obvious in the first 3 seconds (smoke, mist, spirit lights, teal ghost-fire lanterns, blue vignette) and Taoist talismans (fu) hang as decorative design elements inspired by Taiwanese temple culture, never as working charms. Still no gore, jump scares or sound.

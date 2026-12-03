@@ -56,3 +56,9 @@
 - [x] Smoke, ghost-fire lanterns, Death/Fright ghost fire and vignette, spirit lights, ghost-blue doubt gauge
 - [x] EN/ZH tagline; reduced-motion fallbacks; perf compared with the 4x CPU throttle script
 - [x] README, SUBMISSION, DEMO_SCRIPT and screenshots updated
+
+## v4.1 Visible haunting and talismans (R16.8 to 16.13)
+- [x] Spec, design, steering updated first
+- [ ] Stronger smoke, mist, vignette, spirit lights, bigger ghost-fire lanterns
+- [ ] Talismans: header strips, void stamp, torn strip on Death and Fright, slip seal, jiaobei bagua ring
+- [ ] Perf at 4x throttle, 390px check, screenshots EN and ZH, docs

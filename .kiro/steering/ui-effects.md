@@ -36,3 +36,9 @@ fileMatchPattern: "src/**/*.{css,jsx}"
 - Unselected gates stay dim and quiet so the active gate is obvious at a glance.
 - Text must keep contrast on the aged-paper slip: dark ink (`#33230e`) on warm paper, cinnabar only for the seal and cipher code.
 - Check 390px wide screens: no horizontal overflow, no overlapping buttons.
+
+## Haunting must be obvious (R16.8 to 16.13)
+- A stranger should say "haunted temple at night" within 3 seconds, in a screenshot and on video. Subtle is a failure. Still no gore, no jump scares, no sound.
+- Layers: 3 smoke wisps at different speeds, a ground mist band, a teal edge vignette, 8 to 12 pale-blue spirit lights, teal ghost-fire lanterns with a halo (bigger; two extra at the sides on desktop).
+- Talismans (fu) are decorative: yellow paper, cinnabar glyphs, tassel, sway slowly. Never over body text or buttons (pointer-events none). Never claim they work as charms.
+- Performance: transform and opacity only, about 25 animated elements, CSS only. Reduced motion shows a static version; talismans and ghost fire stay visible.
