@@ -16,7 +16,7 @@ Core message: this is not a random draw. Your time, place, facing and question a
 | 2:12-2:35 | **Jiaobei.** Slip falls. Throw the moon blocks. Show one non-holy throw, press Ask again with a new slip, stop at a holy throw. | "In a temple you ask the deity: is this slip for me? If the answer is no, I ask again and another slip falls. Three tries at most." |
 | 2:35-2:45 | Zoom on the final slip: number, grade, verse, seal, cipher. Press Copy, paste into an AI chat. | "The slip keeps one small doubt, and its meaning stays sealed in a cipher. One click copies a prompt, and any AI can be the temple keeper." |
 | 2:45-2:52 | Copy link, open it in a new tab: same final slip. | "Same link, same slip, anywhere." |
-| 2:52-3:00 | `.kiro` folder, then `npm test` with all tests passing. | "Built with Kiro. Specs and steering first, then code. Hooks and 30 tests keep it honest." |
+| 2:52-3:00 | `.kiro` folder, then `npm test` with all tests passing. | "Built with Kiro. Specs and steering first, then code. Hooks and 31 tests keep it honest." |
 
 If it runs long, cut the gate nature line (2:00-2:12) first, then the link demo.
 

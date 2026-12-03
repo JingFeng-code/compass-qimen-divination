@@ -32,7 +32,7 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
             <p className="ink-soft text-base leading-7">{cipher.seal}</p>
             <div className="ink-seal rounded border border-[#8c2b1e]/50 bg-[#8c2b1e]/10 px-3 py-2.5">
               <p className="text-xs font-bold tracking-widest">{t('cipherLabel')}</p>
-              <p className="mt-1 font-mono text-sm leading-6 font-bold break-all">{cipher.code}</p>
+              <p className="mt-1 font-mono text-sm leading-6 font-bold">{cipher.code.split('-').map((part, i, all) => (<span key={i}>{part}{i < all.length - 1 ? <>-<wbr /></> : null}</span>))}</p>
             </div>
             <p className="ink-soft text-sm leading-6 italic">{t('sealCaption')}</p>
           </div>

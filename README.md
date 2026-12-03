@@ -19,7 +19,7 @@ The app never explains the slip. It hands you a ready-made prompt, and **any AI*
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run test     # 30 unit tests
+npm run test     # 31 unit tests
 npm run build    # static site in dist/
 ```
 
