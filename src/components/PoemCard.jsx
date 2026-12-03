@@ -15,7 +15,7 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
         <div className="slip-frame p-7 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="ink font-brush text-3xl font-bold tracking-[0.2em]">第{poem.id}籤 <span className="ink-seal text-xl">{cast.grade}</span></h2>
+              <h2 className="ink font-brush text-3xl font-bold tracking-[0.2em]">第{poem.id}籤 <span className="ink-seal whitespace-nowrap text-xl">{cast.grade}</span></h2>
               <p className="ink-soft mt-1 text-sm">〔{poem.title}〕</p>
               <p className="ink-soft mt-0.5 text-sm italic">{lang === 'en' ? `${t('slipNo', { n: poem.id })} · ` : ''}{poemTitleEn(poem.id)}</p>
             </div>

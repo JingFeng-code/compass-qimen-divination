@@ -329,7 +329,7 @@ export default function App() {
                   {t('poemsAtGate', { n: POEMS.filter((p) => p.doorList.includes(cast.door)).length })}
                 </p>
                 <div className="flex gap-3 pt-1">
-                  <button onClick={() => setStage('poem')} className="btn-seal flex-1 py-3 text-lg">{t('drawSlip')}</button>
+                  <button onClick={() => setStage('poem')} className="btn-seal btn-long flex-1 py-3 text-lg">{t('drawSlip')}</button>
                   <button onClick={reset} className="btn-ghost px-5 text-sm">{t('recast')}</button>
                 </div>
               </section>
