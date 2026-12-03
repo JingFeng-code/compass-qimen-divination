@@ -43,9 +43,12 @@ function wrap(ctx, text, maxW) {
 
 export async function slipToBlob(cast, lang) {
   try {
+    // load with the real text so the unicode-range slices for these characters are fetched
+    const sample = '籤詩' + cast.poem.title + cast.poem.verse.join('') + cast.cipher.seal + cast.grade
     await Promise.all([
-      document.fonts.load('34px "Noto Serif TC"', '籤詩'),
-      document.fonts.load('40px "Ma Shan Zheng"', '籤詩'),
+      document.fonts.load('34px "Noto Serif TC"', sample),
+      document.fonts.load('bold 26px "Noto Serif TC"', sample),
+      document.fonts.load('40px "Ma Shan Zheng"', sample),
     ])
   } catch { /* 字型載入失敗則使用備援字型 */ }
 
