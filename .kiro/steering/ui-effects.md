@@ -5,15 +5,23 @@ fileMatchPattern: "src/**/*.{css,jsx}"
 
 # UI effect rules (loaded when editing styles or components)
 
+## Temple look
+- Palette: lacquer red-brown background, vermilion and gold trim, warm paper slips, brass compass. No cold black or horror greys for the page itself.
+- Page furniture: hanging lanterns that sway gently, a faint incense glow at the top, a lacquered slip tube (籤筒) for the casting step.
+- Casting ceremony: the tube shakes while the inputs are read out one by one (time, place, facing, question). The chart lights circle and settle on the fallen gate. Then the analysis rows appear in order: gate, star, deity, trend, suspicion, slip choice. A Skip control is always available.
+- Analysis rows show real engine numbers only. Each row has a one-line "because" in plain words.
+- Reduced motion: no shaking, no sway, no staggered reveals; show the final state at once.
+
+## Eight gates
 - Each of the eight gates has its own colour family and motion. Do not make two gates share an effect:
   - Open: emerald, expanding light ripple.
   - Rest: deep indigo, slow breathing glow and a quiet ripple.
   - Life: bright green, light motes rising upward.
-  - Harm: crimson, short jolt and red pulse.
+  - Harm: crimson, short jolt and red pulse (a lantern flaring, not blood).
   - Block: dark purple, double border and two curtains closing inward.
   - Scenery: warm gold, candle flicker.
-  - Death: cold silver-grey, ash falling downward and a contracting pulse.
+  - Death: cold silver-grey, incense ash falling downward and a contracting pulse.
   - Fright: amber-yellow, fast flash, light sweep and edge tremble.
-- Unselected gates stay dark and quiet so the active gate is obvious at a glance.
+- Unselected gates stay dim and quiet so the active gate is obvious at a glance.
 - Text must keep contrast on the aged-paper slip: dark ink (`#33230e`) on warm paper, cinnabar only for the seal and cipher code.
 - Check 390px wide screens: no horizontal overflow, no overlapping buttons.

@@ -28,6 +28,15 @@
 - [x] Steering (product, tech, ui-effects) and three hooks (tests on engine edit, i18n parity, slip quality)
 - [x] MIT license, English README, GitHub Pages workflow
 
+## v3.0 Temple direction and visible analysis
+- [x] Steering and spec rewritten first: temple tone, no horror, visible analysis (R11, R12)
+- [ ] Engine: question hash, nine stars, eight deities, grade, slip luck, `analysis` record; tests
+- [ ] Cipher QM2 with STAR and DEITY, decoding tables, AI prompt tone
+- [ ] Temple theme: lacquer palette, lanterns, incense glow, slip tube
+- [ ] Casting ceremony and Analysis panel rendered from `analysis`; skip; reduced motion
+- [ ] README and submission text rewritten for the temple direction
+- [ ] Desktop and 390px screenshots
+
 ## Acceptance
 - [x] `npm run test` passes
 - [x] `npm run build` passes
