@@ -4,8 +4,9 @@ import { DOOR_INFO } from './qimen/data.js'
 import { gateName } from './qimen/labels.js'
 
 // ---------- 可重現連結 ----------
-export function buildLink({ ts, lat, lon, angle, question, tz }) {
+export function buildLink({ ts, lat, lon, angle, question, tz, j = 0 }) {
   const p = new URLSearchParams({ t: String(ts), la: String(lat), lo: String(lon), a: String(angle), z: String(tz) })
+  if (j > 0) p.set('j', String(j)) // 擲筊次數：連結開啟後落在同一支最終籤
   if (question && question.trim()) p.set('q', question.trim().slice(0, 200))
   return `${location.origin}${location.pathname}#${p.toString()}`
 }
@@ -20,7 +21,8 @@ export function readHash(hash = typeof location !== 'undefined' ? location.hash 
   const tz = Number(p.get('z'))
   if (![ts, lat, lon, angle, tz].every(Number.isFinite)) return null
   if (lat < -90 || lat > 90 || lon < -180 || lon > 180 || angle < 0 || angle > 359) return null
-  return { ts, lat, lon, angle: Math.round(angle), tz, question: p.get('q') || '' }
+  const j = Number(p.get('j'))
+  return { ts, lat, lon, angle: Math.round(angle), tz, question: p.get('q') || '', j: Number.isInteger(j) && j >= 1 && j <= 3 ? j : 0 }
 }
 
 // ---------- 籤紙 PNG ----------

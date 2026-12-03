@@ -2,7 +2,7 @@
 // 輸入：時間（天時）、經緯度（地利）、面朝方位（人和之向）、所問之事。
 // 輸出：落門、九星、八神、大勢（1-9）、猜忌（1-9）、籤等、抽中籤詩，以及逐步推演紀錄 analysis（介面直接顯示）。
 
-import { DOORS, DOOR_INFO, DOOR_PALACE, POEMS, ZHI, GAN, STARS, DEITIES, SLIP_LUCK, gradeOf } from './data.js'
+import { DOORS, DOOR_INFO, DOOR_PALACE, POEMS, ZHI, GAN, STARS, DEITIES, SLIP_LUCK, FACINGS, STEM_GUA, GUA_ELEMENT, ZHI_GUA, gradeOf } from './data.js'
 
 // FNV-1a 雜湊（純前端、跨裝置一致）
 export function fnv1a(str) {
@@ -46,6 +46,52 @@ const ZHI_DOOR = ['開', '休', '生', '傷', '杜', '景', '死', '驚', '開',
 const FACING_DOOR = { 北: '休', 東北: '生', 東: '傷', 東南: '杜', 南: '景', 西南: '死', 西: '驚', 西北: '開' }
 // 門的吉凶底數（大勢基本分 1-9）
 const DOOR_LUCK = { 開: 8, 休: 7, 生: 8, 傷: 3, 杜: 4, 景: 6, 死: 2, 驚: 3 }
+
+// 五行相生相剋（生：木火土金水木；剋：木土水火金木）
+const GEN = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' }
+const OVER = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' }
+export function elementRelation(a, b) {
+  if (a === b) return 'same'
+  if (GEN[a] === b) return 'generates'
+  if (GEN[b] === a) return 'generatedBy'
+  if (OVER[a] === b) return 'overcomes'
+  return 'overcomeBy'
+}
+
+// 你（日干宮）與所問之事（時干宮）、空亡落宮。簡化規則見 design.md。
+// shortcut: 23:00-01:00 的子時仍算同一天；中宮無門，壬寄坤。
+export function youAndMatter(dayGan, hourZhi) {
+  const dayStem = GAN.indexOf(dayGan)
+  const hourStem = ((dayStem % 5) * 2 + hourZhi) % 10
+  const palace = (gua) => {
+    const door = DOORS.find((d) => DOOR_PALACE[d].gua === gua)
+    return { gua, dir: DOOR_PALACE[door].dir, door, element: GUA_ELEMENT[gua] }
+  }
+  const you = palace(STEM_GUA[dayGan])
+  const matter = palace(STEM_GUA[GAN[hourStem]])
+  const start = (((hourZhi - hourStem) % 12) + 12) % 12 // 本旬旬首（甲）之支
+  const voidZhi = [(start + 10) % 12, (start + 11) % 12]
+  return {
+    dayStem: dayGan, hourStem: GAN[hourStem], you, matter,
+    relation: elementRelation(you.element, matter.element),
+    xun: { startZhi: start, voidZhi },
+    voidPalaces: [...new Set(voidZhi.map((z) => ZHI_GUA[z]))],
+  }
+}
+
+// 八向比較：同一時間、地點、所問，只換面朝方位，逐一走完整引擎。
+export function compareFacings({ date, lat, lon, question, tzOffsetMin }) {
+  const results = FACINGS.map((facing) => {
+    const c = castQimen({ date, lat, lon, facing, question, tzOffsetMin })
+    return { facing, door: c.door, grade: c.grade, trend: c.trend, suspicion: c.suspicion }
+  })
+  // 最佳：大勢最高；同分取猜忌較低；再同分取先出現者
+  let best = results[0]
+  for (const r of results) {
+    if (r.trend > best.trend || (r.trend === best.trend && r.suspicion < best.suspicion)) best = r
+  }
+  return { results, best: best.facing }
+}
 
 // 主起局
 // tzOffsetMin：起局當地的時區偏移（同 Date#getTimezoneOffset，UTC 減當地，單位分鐘）。
@@ -140,6 +186,7 @@ export function castQimen({ date, lat, lon, facing, question, tzOffsetMin }) {
     analysis: {
       question: { text: qText, hash: qHash },
       gate: { baseDoor, rotateParts, rotate, facingDoor, facingOffset, index: doorIdx, palace: DOOR_PALACE[door] },
+      you: youAndMatter(dg.gan, sc),
       star: { index: starIdx, ...star },
       deity: { index: deityIdx, ...deity },
       trend: { base: trendBase, residue: trendResidue, facing: trendFacing, starMod: star.mod, raw: trendRaw, value: trend },

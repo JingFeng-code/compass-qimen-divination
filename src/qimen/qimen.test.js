@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { castQimen, fnv1a } from './engine.js'
+import { castQimen, compareFacings, youAndMatter, fnv1a } from './engine.js'
+import { jiaobeiThrow, settleSlip, slipOrder, MAX_THROWS } from './jiaobei.js'
 import { makeCipher, makeAiPrompt } from './cipher.js'
 import { DOORS, POEMS, POEM_TITLE_EN, SLIP_LUCK, STARS, DEITIES, FACINGS } from './data.js'
 import { STRINGS } from '../i18n.jsx'
@@ -216,7 +217,7 @@ describe('i18n and share link', () => {
     globalThis.location = { origin: 'https://example.test', pathname: '/app/', hash: '' }
     const link = buildLink({ ts: 1790000000, lat: 25.03, lon: 121.57, angle: 180, question: 'hello', tz: -480 })
     const parsed = readHash(link.slice(link.indexOf('#')))
-    expect(parsed).toEqual({ ts: 1790000000, lat: 25.03, lon: 121.57, angle: 180, tz: -480, question: 'hello' })
+    expect(parsed).toEqual({ ts: 1790000000, lat: 25.03, lon: 121.57, angle: 180, tz: -480, question: 'hello', j: 0 })
     expect(readHash('#t=abc&la=1&lo=1&a=1&z=0')).toBeNull()
     expect(readHash('#t=1&la=999&lo=1&a=1&z=0')).toBeNull()
     expect(readHash('')).toBeNull()
@@ -228,5 +229,119 @@ describe('i18n and share link', () => {
     expect(again.poem.id).toBe(first.poem.id)
     expect(again.door).toBe(first.door)
     expect(again.trend).toBe(first.trend)
+  })
+})
+
+describe('R13 eight-facing comparison', () => {
+  const inputs = { lat: BASE.lat, lon: BASE.lon, question: BASE.question, tzOffsetMin: BASE.tzOffsetMin }
+
+  it('runs the real engine once per facing and agrees with the main cast', () => {
+    const date = at(0)
+    const cmp = compareFacings({ date, ...inputs })
+    expect(cmp.results.map((r) => r.facing)).toEqual(FACINGS)
+    for (const r of cmp.results) {
+      const c = castQimen({ date, ...inputs, facing: r.facing })
+      expect([r.door, r.grade, r.trend, r.suspicion]).toEqual([c.door, c.grade, c.trend, c.suspicion])
+    }
+    const main = castQimen({ date, ...inputs, facing: BASE.facing })
+    const mine = cmp.results.find((r) => r.facing === BASE.facing)
+    expect([mine.door, mine.trend]).toEqual([main.door, main.trend])
+  })
+
+  it('facings differ over a sample, and best has the top trend', () => {
+    let differing = 0
+    for (let i = 0; i < 20; i++) {
+      const cmp = compareFacings({ date: at(i * 91000), ...inputs })
+      if (new Set(cmp.results.map((r) => `${r.door}${r.trend}`)).size >= 2) differing++
+      const top = Math.max(...cmp.results.map((r) => r.trend))
+      expect(cmp.results.find((r) => r.facing === cmp.best).trend).toBe(top)
+    }
+    expect(differing).toBeGreaterThanOrEqual(15)
+  })
+})
+
+describe('R14 you and the matter', () => {
+  it('follows the documented rules', () => {
+    // 甲日子時：時干甲，同在坎宮，五行相同；甲子旬空戌亥 -> 乾
+    const a = youAndMatter('甲', 0)
+    expect([a.hourStem, a.you.gua, a.matter.gua, a.relation, a.voidPalaces]).toEqual(['甲', '坎', '坎', 'same', ['乾']])
+    // 乙日丑時：時干丁；你在離(火)、事在兌(金)，火剋金；丁丑屬甲戌旬，空申酉 -> 坤、兌
+    const b = youAndMatter('乙', 1)
+    expect([b.hourStem, b.you.gua, b.matter.gua, b.relation]).toEqual(['丁', '離', '兌', 'overcomes'])
+    expect(b.voidPalaces).toEqual(['坤', '兌'])
+  })
+
+  it('covers all five relations and is recorded in the analysis without moving trend or suspicion', () => {
+    const rels = new Set()
+    for (let i = 0; i < 400; i++) {
+      const c = castQimen({ ...BASE, date: at(i * 7919000) })
+      const y = c.analysis.you
+      rels.add(y.relation)
+      expect(y.voidPalaces.length).toBeGreaterThanOrEqual(1)
+      expect(c.analysis.trend.raw).toBe(c.analysis.trend.base + c.analysis.trend.residue + c.analysis.trend.facing + c.analysis.trend.starMod)
+    }
+    expect(rels.size).toBe(5)
+  })
+})
+
+describe('R15 jiaobei', () => {
+  const casts = Array.from({ length: 300 }, (_, i) => {
+    const c = castQimen({ ...BASE, date: at(i * 104729000), facing: FACINGS[i % 8] })
+    return { ...c, cipher: makeCipher(c) }
+  })
+
+  it('is deterministic and mixes the three results', () => {
+    expect(jiaobeiThrow(12345, 1)).toEqual(jiaobeiThrow(12345, 1))
+    const count = { holy: 0, laughing: 0, yin: 0 }
+    for (const c of casts) count[jiaobeiThrow(c.seed, 1).result]++
+    expect(count.holy).toBeGreaterThan(80)
+    expect(count.laughing).toBeGreaterThan(30)
+    expect(count.yin).toBeGreaterThan(30)
+  })
+
+  it('stops at the first holy throw and never passes three throws', () => {
+    for (const c of casts) {
+      const s = settleSlip(c, 99)
+      expect(s.jiaobei.n).toBeLessThanOrEqual(MAX_THROWS)
+      expect(s.jiaobei.done).toBe(true)
+      const results = s.jiaobei.throws.map((t) => t.result)
+      expect(results.slice(0, -1).every((r) => r !== 'holy')).toBe(true)
+      expect(s.jiaobei.accepted).toBe(results.at(-1) === 'holy')
+    }
+    const none = settleSlip(casts[0], 0)
+    expect(none.jiaobei.n).toBe(0)
+    expect(none.poem.id).toBe(casts[0].poem.id)
+  })
+
+  it('a refused slip is replaced by a different one; after three throws the last stays', () => {
+    const three = casts.find((c) => settleSlip(c, 99).jiaobei.n === MAX_THROWS && !settleSlip(c, 99).jiaobei.accepted)
+    expect(three).toBeTruthy()
+    const ids = [1, 2, 3].map((n) => settleSlip(three, n).poem.id)
+    expect(new Set(ids).size).toBe(3)
+    expect(settleSlip(three, 4).poem.id).toBe(ids[2])
+    expect(settleSlip(three, 3).jiaobei.accepted).toBe(false)
+  })
+
+  it('every cast has at least three distinct slips to offer, and the cipher NO matches the final slip', () => {
+    for (const c of casts) {
+      expect(new Set(slipOrder(c).map((p) => p.id)).size).toBeGreaterThanOrEqual(MAX_THROWS)
+      const s = settleSlip(c, 99)
+      expect(s.cipher.code).toContain(`NO:${String(s.poem.id).padStart(2, '0')}`)
+      expect(s.analysis.slip.finalId).toBe(s.poem.id)
+    }
+  })
+
+  it('a share link with the throw count reopens on the same final slip', () => {
+    globalThis.location = { origin: 'https://example.test', pathname: '/app/', hash: '' }
+    const c = casts.find((x) => settleSlip(x, 99).jiaobei.n >= 2)
+    const final = settleSlip(c, 99)
+    const link = buildLink({ ts: c.time.timestamp, lat: c.geo.lat, lon: c.geo.lon, angle: 180, question: BASE.question, tz: c.time.tzOffsetMin, j: final.jiaobei.n })
+    const p = readHash(link.slice(link.indexOf('#')))
+    expect(p.j).toBe(final.jiaobei.n)
+    const again = castQimen({ date: new Date(p.ts * 1000), lat: p.lat, lon: p.lon, facing: c.facing, question: p.question, tzOffsetMin: p.tz })
+    const reopened = settleSlip({ ...again, cipher: makeCipher(again) }, p.j)
+    expect(reopened.poem.id).toBe(final.poem.id)
+    expect(reopened.cipher.code).toBe(final.cipher.code)
+    expect(readHash('#t=1&la=1&lo=1&a=1&z=0&j=9').j).toBe(0)
   })
 })
