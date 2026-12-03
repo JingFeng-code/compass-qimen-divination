@@ -49,14 +49,36 @@ function LangToggle() {
   )
 }
 
-export default function App() {
+// 起局前的即時時鐘：自己持有 now，每秒只重繪這一小塊，不牽動整個 App（九宮盤、分析、CSS 動畫）。
+function LiveClock() {
   const { lang, t } = useLang()
-  const [boot] = useState(() => readHash()) // 分享連結：直接重現同一局
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000)
     return () => clearInterval(id)
   }, [])
+  const dg = dayGanzhi(now)
+  const sc = shichenIndex(now)
+  const locale = lang === 'en' ? 'en-GB' : 'zh-TW'
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p className="font-mono text-4xl tracking-wider text-amber-200">
+          {now.toLocaleTimeString(locale, { hour12: false })}
+        </p>
+        <p className="mt-1 text-xs text-amber-100/55">{now.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}</p>
+      </div>
+      <p className="text-right text-sm text-amber-100/75">
+        <span className="font-brush text-2xl text-amber-300">{dg.gan}{dg.zhi}</span> {t('dayWord')}<br />
+        {lang === 'en' ? t('hourOf', { zhi: `${ZHI_EN[sc]} ${ZHI[sc]}` }) : `${ZHI[sc]}時 · ${SHICHEN_NAMES[sc]}`}
+      </p>
+    </div>
+  )
+}
+
+export default function App() {
+  const { lang, t } = useLang()
+  const [boot] = useState(() => readHash()) // 分享連結：直接重現同一局
 
   const [lat, setLat] = useState(boot ? boot.lat : 25.03)
   const [lon, setLon] = useState(boot ? boot.lon : 121.57)
@@ -85,8 +107,6 @@ export default function App() {
   castRef.current = view
 
   const facing = facingFromAngle(angle)
-  const dg = dayGanzhi(now)
-  const sc = shichenIndex(now)
 
   function useMyLocation() {
     if (!navigator.geolocation) { setGeoSource('unsupported'); return }
@@ -224,7 +244,6 @@ export default function App() {
   const stepIndex = stage === 'setup' ? 0 : stage === 'poem' ? 2 : 1
   const facingDoor = DOOR_BY_DIR[facing]
   const boardHiddenOnMobile = stage === 'setup' || stage === 'poem'
-  const locale = lang === 'en' ? 'en-GB' : 'zh-TW'
 
   return (
     <div className="min-h-screen text-[#e8dcc0]">
@@ -254,18 +273,7 @@ export default function App() {
             {stage === 'setup' && (
               <>
                 <Card n="1" title={t('c1Title')} hint={t('c1Hint')}>
-                  <div className="flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                      <p className="font-mono text-4xl tracking-wider text-amber-200">
-                        {now.toLocaleTimeString(locale, { hour12: false })}
-                      </p>
-                      <p className="mt-1 text-xs text-amber-100/55">{now.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}</p>
-                    </div>
-                    <p className="text-right text-sm text-amber-100/75">
-                      <span className="font-brush text-2xl text-amber-300">{dg.gan}{dg.zhi}</span> {t('dayWord')}<br />
-                      {lang === 'en' ? t('hourOf', { zhi: `${ZHI_EN[sc]} ${ZHI[sc]}` }) : `${ZHI[sc]}時 · ${SHICHEN_NAMES[sc]}`}
-                    </p>
-                  </div>
+                  <LiveClock />
                 </Card>
 
                 <Card n="2" title={t('c2Title')} hint={t('c2Hint')}>

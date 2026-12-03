@@ -147,7 +147,8 @@ body::before {
   color: #d9ffe8 !important;
   border: 1.5px solid #57d695 !important;
   background: linear-gradient(150deg, #0e2f20 0%, #124a2e 60%, #0d3a24 100%) !important;
-  animation: kai-wave 2.6s ease-out infinite;
+  /* 光暈取兩端中間值並固定；呼吸感由 ::before / ::after 的 transform+opacity 負責（不再逐幀重繪 box-shadow） */
+  box-shadow: 0 0 18px rgba(70, 230, 140, 0.68), inset 0 0 13px rgba(70, 230, 140, 0.35);
 }
 .fx-kai-active::after {
   content: "";
@@ -176,17 +177,22 @@ body::before {
   70% { opacity: 0.15; }
   100% { transform: scale(1.22); opacity: 0; }
 }
-@keyframes kai-wave {
-  0%, 100% { box-shadow: 0 0 10px rgba(70, 230, 140, 0.5), inset 0 0 10px rgba(70, 230, 140, 0.25); }
-  50% { box-shadow: 0 0 26px rgba(70, 230, 140, 0.85), inset 0 0 16px rgba(70, 230, 140, 0.45); }
-}
-
 /* ---- 休門：深靛藍 + 緩慢深呼吸光暈與靜謐波紋 ---- */
 .fx-xiu-active {
   color: #cfdcff !important;
   border: 1.5px solid #4d6ec9 !important;
   background: radial-gradient(ellipse 90% 80% at 50% 40%, #1c2c5e 0%, #0e1836 70%) !important;
+  box-shadow: 0 0 16px rgba(90, 130, 235, 0.52), inset 0 0 18px rgba(25, 43, 105, 0.65);
+}
+/* 呼吸：內緣藍光以 opacity 起伏（compositor） */
+.fx-xiu-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 16px rgba(110, 145, 245, 0.4);
   animation: xiu-breathe 6s ease-in-out infinite;
+  pointer-events: none;
 }
 .fx-xiu-active::after {
   content: "";
@@ -203,8 +209,8 @@ body::before {
   100% { transform: scale(1.18); opacity: 0; }
 }
 @keyframes xiu-breathe {
-  0%, 100% { box-shadow: 0 0 8px rgba(90, 130, 235, 0.30), inset 0 0 14px rgba(20, 35, 90, 0.8); }
-  50% { box-shadow: 0 0 24px rgba(90, 130, 235, 0.75), inset 0 0 22px rgba(30, 50, 120, 0.5); }
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 1; }
 }
 
 /* ---- 生門：鮮明草綠 + 向上浮動生機光點 ---- */
@@ -212,6 +218,7 @@ body::before {
   color: #d3ffcc !important;
   border: 1.5px solid #52c94a !important;
   background: linear-gradient(0deg, #0c2a10 0%, #1a4d1e 100%) !important;
+  box-shadow: 0 0 17px rgba(90, 235, 90, 0.62);
   overflow: hidden;
 }
 .fx-sheng-active::before {
@@ -244,27 +251,33 @@ body::before {
   85% { opacity: 0.9; }
   100% { transform: translateY(-60%); opacity: 0; }
 }
-.fx-sheng-active { animation: sheng-glow 2.8s ease-in-out infinite; }
-@keyframes sheng-glow {
-  0%, 100% { box-shadow: 0 0 10px rgba(90, 235, 90, 0.45); }
-  50% { box-shadow: 0 0 24px rgba(90, 235, 90, 0.8); }
-}
-
 /* ---- 傷門：鮮赤紅 + 短促微震與紅光脈衝 ---- */
 .fx-shang-active {
   color: #ffd9d2 !important;
   border: 1.5px solid #d8402c !important;
   background: linear-gradient(135deg, #3a0c06 0%, #57130a 55%, #2e0904 100%) !important;
-  animation: shang-jolt 0.55s steps(2, jump-none) infinite, shang-pulse 1.6s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(255, 70, 45, 0.55);
+  overflow: visible;
+  animation: shang-jolt 0.55s steps(2, jump-none) infinite;
+}
+/* 紅光脈衝：峰值光暈放在 ::after，只動 opacity（compositor） */
+.fx-shang-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 22px rgba(255, 70, 45, 0.95), inset 0 0 10px rgba(255, 110, 80, 0.35);
+  animation: shang-pulse 1.6s ease-in-out infinite;
+  pointer-events: none;
 }
 @keyframes shang-jolt {
   0%, 100% { transform: translate(0, 0); }
   50% { transform: translate(0.7px, -0.7px); }
 }
 @keyframes shang-pulse {
-  0%, 100% { box-shadow: 0 0 8px rgba(255, 70, 45, 0.55); }
-  30% { box-shadow: 0 0 22px rgba(255, 70, 45, 0.95), inset 0 0 10px rgba(255, 110, 80, 0.35); }
-  45% { box-shadow: 0 0 12px rgba(255, 70, 45, 0.6); }
+  0%, 100% { opacity: 0; }
+  30% { opacity: 1; }
+  45% { opacity: 0.25; }
 }
 
 /* ---- 杜門：暗紫 + 門扉閉合的雙線邊框與內收光影 ---- */
@@ -273,7 +286,7 @@ body::before {
   border: 2.5px double #7b5cb0 !important;
   background:
     radial-gradient(ellipse 75% 70% at 50% 50%, #241240 0%, #120722 75%) !important;
-  animation: du-clamp 6.5s ease-in-out infinite;
+  box-shadow: inset 0 0 26px rgba(12, 4, 28, 0.98), 0 0 14px rgba(130, 95, 200, 0.39);
 }
 /* 兩扇暗幕由外向內反覆閉合 */
 .fx-du-active::before {
@@ -290,24 +303,30 @@ body::before {
   0%, 100% { transform: scaleX(0.28); opacity: 0.55; }
   55% { transform: scaleX(1); opacity: 1; }
 }
-@keyframes du-clamp {
-  0%, 100% { box-shadow: inset 0 0 22px rgba(12, 4, 28, 0.95), 0 0 10px rgba(130, 95, 200, 0.28); }
-  50% { box-shadow: inset 0 0 30px rgba(12, 4, 28, 1), 0 0 18px rgba(130, 95, 200, 0.5); }
-}
-
 /* ---- 景門：暖金亮橘 + 燭火明暗起伏 ---- */
 .fx-jing-active {
   color: #ffe9bd !important;
   border: 1.5px solid #e8b83a !important;
   background: radial-gradient(ellipse 85% 75% at 50% 32%, #6b4a10 0%, #3d2a08 60%, #2a1c05 100%) !important;
+  box-shadow: 0 0 9px rgba(255, 200, 80, 0.42);
+  overflow: visible;
+}
+/* 燭火：峰值光暈放在 ::after，只動 opacity（compositor） */
+.fx-jing-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 26px rgba(255, 200, 80, 0.9), inset 0 0 18px rgba(255, 225, 140, 0.4);
   animation: jing-flicker 2.2s ease-in-out infinite;
+  pointer-events: none;
 }
 @keyframes jing-flicker {
-  0%, 100% { box-shadow: 0 0 12px rgba(255, 200, 80, 0.5), inset 0 0 10px rgba(255, 220, 130, 0.22); }
-  22% { box-shadow: 0 0 26px rgba(255, 200, 80, 0.9), inset 0 0 18px rgba(255, 225, 140, 0.4); }
-  41% { box-shadow: 0 0 9px rgba(255, 200, 80, 0.42); }
-  58% { box-shadow: 0 0 22px rgba(255, 200, 80, 0.78), inset 0 0 14px rgba(255, 220, 130, 0.32); }
-  76% { box-shadow: 0 0 14px rgba(255, 200, 80, 0.5); }
+  0%, 100% { opacity: 0.3; }
+  22% { opacity: 1; }
+  41% { opacity: 0; }
+  58% { opacity: 0.8; }
+  76% { opacity: 0.35; }
 }
 
 /* ---- 死門：冷銀灰 + 灰燼沉降、下沉光帶與收斂脈衝 ---- */
@@ -316,7 +335,7 @@ body::before {
   border: 1.5px solid #8b93a3 !important;
   background: linear-gradient(180deg, #2c303a 0%, #1b1e25 55%, #101216 100%) !important;
   filter: saturate(0.55);
-  animation: si-pulse 4.5s ease-in-out infinite;
+  box-shadow: 0 0 18px rgba(165, 176, 198, 0.52), inset 0 0 25px rgba(5, 6, 9, 0.9);
 }
 /* 第一組：下沉的灰燼微粒 + 同步下沉的冷光帶 */
 .fx-si-active::before {
@@ -352,40 +371,42 @@ body::before {
   80% { opacity: 0.8; }
   100% { transform: translateY(115%); opacity: 0; }
 }
-@keyframes si-pulse {
-  0%, 100% {
-    box-shadow: 0 0 10px rgba(150, 162, 184, 0.40), inset 0 0 18px rgba(0, 0, 0, 0.85);
-  }
-  50% {
-    box-shadow: 0 0 26px rgba(178, 190, 212, 0.65), inset 0 0 32px rgba(10, 12, 18, 0.95),
-      inset 0 8px 14px rgba(175, 185, 205, 0.14);
-  }
-}
 
 /* ---- 驚門：亮琥珀電光黃 + 快速閃動與邊緣微顫 ---- */
 .fx-jing2-active {
   color: #fff6c9 !important;
   border: 1.5px solid #f5c423 !important;
   background: linear-gradient(140deg, #4d3805 0%, #6e5008 50%, #4d3805 100%) !important;
-  animation: jing2-flash 0.9s ease-in-out infinite, jing2-edges 1.8s ease-in-out infinite;
+  box-shadow: 0 0 16px rgba(255, 215, 80, 0.75);
+  animation: jing2-edges 1.8s ease-in-out infinite;
+}
+/* 電光閃動：內緣亮光以 opacity 閃（compositor） */
+.fx-jing2-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 12px rgba(255, 235, 150, 0.55);
+  animation: jing2-flash 0.9s ease-in-out infinite;
+  pointer-events: none;
 }
 .fx-jing2-active::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 auto 0 0;
+  width: 240%;
   background: linear-gradient(115deg, transparent 35%, rgba(255, 240, 160, 0.35) 48%, transparent 62%);
-  background-size: 240% 100%;
   animation: jing2-sweep 1.15s linear infinite;
   pointer-events: none;
 }
 @keyframes jing2-sweep {
-  0% { background-position: 130% 0; }
-  100% { background-position: -130% 0; }
+  0% { transform: translateX(76%); }
+  100% { transform: translateX(-76%); }
 }
 @keyframes jing2-flash {
-  0%, 100% { box-shadow: 0 0 9px rgba(255, 210, 70, 0.55); }
-  18% { box-shadow: 0 0 26px rgba(255, 220, 90, 0.95), inset 0 0 10px rgba(255, 235, 150, 0.35); }
-  36% { box-shadow: 0 0 7px rgba(255, 210, 70, 0.4); }
+  0%, 100% { opacity: 0.2; }
+  18% { opacity: 1; }
+  36% { opacity: 0.1; }
 }
 @keyframes jing2-edges {
   0%, 100% { transform: skewX(0deg); }
@@ -401,7 +422,8 @@ body::before {
   .fx-sheng-active::before, .fx-sheng-active::after,
   .fx-kai-active::after, .fx-jing2-active::after,
   .fx-si-active::before, .fx-si-active::after,
-  .fx-xiu-active::after, .fx-du-active::before {
+  .fx-xiu-active::after, .fx-xiu-active::before, .fx-du-active::before,
+  .fx-shang-active::after, .fx-jing-active::after, .fx-jing2-active::before {
     animation: none !important;
     opacity: 0.4;
   }
@@ -611,8 +633,8 @@ header { position: relative; }
 }
 .tube-shake .tube-stick { animation: stick-jig 0.5s ease-in-out infinite alternate; }
 @keyframes stick-jig {
-  from { transform: translateY(3px); }
-  to { transform: translateY(-5px); }
+  from { transform: translateY(0.2rem); }
+  to { transform: translateY(-0.33rem); }
 }
 
 .an-row {
