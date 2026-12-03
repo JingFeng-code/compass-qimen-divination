@@ -30,12 +30,12 @@
 
 ## v3.0 Temple direction and visible analysis
 - [x] Steering and spec rewritten first: temple tone, no horror, visible analysis (R11, R12)
-- [ ] Engine: question hash, nine stars, eight deities, grade, slip luck, `analysis` record; tests
-- [ ] Cipher QM2 with STAR and DEITY, decoding tables, AI prompt tone
-- [ ] Temple theme: lacquer palette, lanterns, incense glow, slip tube
-- [ ] Casting ceremony and Analysis panel rendered from `analysis`; skip; reduced motion
-- [ ] README and submission text rewritten for the temple direction
-- [ ] Desktop and 390px screenshots
+- [x] Engine: question hash, nine stars, eight deities, grade, slip luck, `analysis` record; tests
+- [x] Cipher QM2 with STAR and DEITY, decoding tables, AI prompt tone
+- [x] Temple theme: lacquer palette, lanterns, incense glow, slip tube
+- [x] Casting ceremony and Analysis panel rendered from `analysis`; skip; reduced motion
+- [x] README and submission text rewritten for the temple direction
+- [x] Desktop and 390px screenshots
 
 ## Acceptance
 - [x] `npm run test` passes
@@ -59,6 +59,6 @@
 
 ## v4.1 Visible haunting and talismans (R16.8 to 16.13)
 - [x] Spec, design, steering updated first
-- [ ] Stronger smoke, mist, vignette, spirit lights, bigger ghost-fire lanterns
-- [ ] Talismans: header strips, void stamp, torn strip on Death and Fright, slip seal, jiaobei bagua ring
-- [ ] Perf at 4x throttle, 390px check, screenshots EN and ZH, docs
+- [x] Stronger smoke, mist, vignette, spirit lights, bigger ghost-fire lanterns
+- [x] Talismans: header strips, void stamp, torn strip on Death and Fright, slip seal, jiaobei bagua ring
+- [x] Perf at 4x throttle, 390px check, screenshots EN and ZH, docs

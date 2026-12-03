@@ -32,7 +32,7 @@ export function HeaderTalismans() {
       <Talisman className="fu-h fu-1" chars={['敕', '令']} tri="qian" />
       <Talisman className="fu-h fu-2 fu-wide" chars={['鎮']} tri="gen" />
       <Talisman className="fu-h fu-3 fu-wide" chars={['雷']} tri="zhen" />
-      <Talisman className="fu-h fu-4" chars={['急', '急', '如', '律', '令']} tri="kan" />
+      <Talisman className="fu-h fu-4" cord={70} chars={['急', '急', '如', '律', '令']} tri="kan" />
     </div>
   )
 }

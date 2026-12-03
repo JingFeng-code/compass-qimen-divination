@@ -22,7 +22,7 @@ function Trigram({ kind, x, y, w = 20, gap = 4, h = 2.4, color = INK }) {
 
 // A hanging yellow paper strip: red bars, cinnabar glyphs, trigram, tassel. `torn` gives a ragged lower edge
 // with a blue burning edge (the burn is a gradient strip whose opacity pulses, set in CSS by .fu-burn).
-export function Talisman({ chars = ['敕', '令'], tri = 'qian', torn = false, className = '' }) {
+export function Talisman({ chars = ['敕', '令'], tri = 'qian', torn = false, cord = 0, className = '' }) {
   const n = chars.length
   const size = n >= 4 ? 13 : n === 3 ? 17 : 24
   const step = n >= 4 ? 15 : n === 3 ? 19 : 26
@@ -32,7 +32,7 @@ export function Talisman({ chars = ['敕', '令'], tri = 'qian', torn = false, c
     ? `M5 8 H43 V${bottom - 8} L39 ${bottom} L34 ${bottom - 7} L29 ${bottom + 3} L23 ${bottom - 6} L17 ${bottom + 2} L11 ${bottom - 8} L5 ${bottom - 2} Z`
     : `M5 8 H43 V${bottom} H5 Z`
   return (
-    <svg className={`fu ${className}`} viewBox="0 0 48 134" aria-hidden="true" focusable="false">
+    <svg className={`fu ${className}`} viewBox={`0 ${-cord} 48 ${134 + cord}`} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`fu-p${torn ? 't' : 'n'}`} x1="0" x2="1">
           <stop offset="0" stopColor="#d9b23a" />
@@ -40,7 +40,7 @@ export function Talisman({ chars = ['敕', '令'], tri = 'qian', torn = false, c
           <stop offset="1" stopColor="#d3a82f" />
         </linearGradient>
       </defs>
-      <line x1="24" y1="0" x2="24" y2="8" stroke="#c9a24a" strokeWidth="1.2" />
+      <line x1="24" y1={-cord} x2="24" y2="8" stroke="#c9a24a" strokeWidth="1.2" />
       <path d={edge} fill={`url(#fu-p${torn ? 't' : 'n'})`} stroke="#8a6a1a" strokeWidth="0.6" />
       <rect x="5" y="8" width="38" height="4" fill={INK} />
       <path d="M12 17 Q24 13 36 17 M12 22 Q24 18 36 22" fill="none" stroke={INK} strokeWidth="1.1" />
