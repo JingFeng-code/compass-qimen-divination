@@ -8,6 +8,7 @@ import { ZHI_EN, dirName, gateName, gateNote, quality, gradeName } from './qimen
 import { buildLink, readHash, slipToBlob, downloadBlob } from './share.js'
 import { useLang } from './i18n.jsx'
 import PoemCard from './components/PoemCard.jsx'
+import { NightLayer, HeaderTalismans } from './components/Night.jsx'
 import CompassDial from './components/CompassDial.jsx'
 import Board, { RING_ORDER, DOOR_BY_DIR } from './components/Board.jsx'
 import Gauge from './components/Gauge.jsx'
@@ -248,10 +249,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-[#e8dcc0]">
-      <div className="night-smoke" aria-hidden="true"><span /><span /></div>
+      <NightLayer />
       {ghostGate && (stage === 'plate' || stage === 'poem') && <div className="ghost-vignette" aria-hidden="true" />}
       <header className="relative px-6 pb-2 pt-14 text-center sm:pt-8">
         <LangToggle />
+        <HeaderTalismans />
         <span className="lantern lantern-l" aria-hidden="true"><i className="lantern-ghost" /></span>
         <span className="lantern lantern-r" aria-hidden="true"><i className="lantern-ghost" /></span>
         <p className="text-xs tracking-[0.5em] text-amber-300/60">{t('tag')}</p>

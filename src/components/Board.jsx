@@ -1,4 +1,5 @@
 import { DOOR_FX } from '../qimen/data.js'
+import { SealStamp, Talisman } from './Talisman.jsx'
 import { useLang } from '../i18n.jsx'
 import { GUA_EN, dirShort, gateName, gateShort, quality } from '../qimen/labels.js'
 
@@ -39,7 +40,9 @@ export default function Board({ activeDoor, scanDoor, facing, casting, marks }) 
           return (
             <div key={p.dir} className={cls} aria-label={`${dirShort(p.dir, lang)} ${gateName(p.door, lang)}${lit ? ' *' : ''}${isYou ? ` ${t('mark_you')}` : ''}${isMatter ? ` ${t('mark_matter')}` : ''}${isVoid ? ` ${t('mark_void')}` : ''}`}>
               {lit && (p.door === '死' || p.door === '驚') && <span className="ghost-flame" aria-hidden="true" />}
+              {lit && (p.door === '死' || p.door === '驚') && <Talisman className="fu-tile" chars={p.door === '死' ? ['鎮'] : ['雷']} tri={p.door === '死' ? 'kun' : 'zhen'} torn />}
               {isVoid && <span className="spirit-light" aria-hidden="true" />}
+              {isVoid && <SealStamp />}
               {(isYou || isMatter || isVoid) && (
                 <span className="palace-marks">
                   {isYou && <span className="mark mark-you">{t('mark_you')}</span>}

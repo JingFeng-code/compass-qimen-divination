@@ -1,5 +1,6 @@
 import { DOOR_FX } from '../qimen/data.js'
 import { useLang } from '../i18n.jsx'
+import { ChiSeal, Talisman } from './Talisman.jsx'
 import { gateName, gateShort, poemTitleEn } from '../qimen/labels.js'
 
 // 抽中的籤：古老紙質感籤紙卡（SVG 雜訊紋理、茶漬泛黃、毛邊、朱砂印）。
@@ -11,7 +12,10 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
   return (
     <section className="animate-fade-in space-y-5">
       <p className="text-center text-xs tracking-widest text-amber-200/70">{t('slipFalls')}</p>
-      <div key={poem.id} className="paper-slip slip-drop mx-auto max-w-xl">
+      <div key={poem.id} className="slip-wrap slip-drop mx-auto max-w-xl">
+        <Talisman className="fu-slip" chars={['敕', '令']} tri="li" />
+        <ChiSeal className="fu-chi" />
+        <div className="paper-slip">
         <div className="slip-frame p-7 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -45,6 +49,7 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
             <span className="ink">{t('suspicion')} <b className="text-[#8c2b1e]">{suspicion}/9</b></span>
           </div>
           <p className="mt-4 text-center text-sm leading-6 ink-soft">{t('hiddenNote')}</p>
+        </div>
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import { useLang } from '../i18n.jsx'
+import { BaguaRing } from './Talisman.jsx'
 
 // 擲筊：結果由引擎（jiaobei.js）依起局種子與次數算出；此處只負責顯示與按鈕。
 export default function JiaobeiStep({ jiaobei, onThrow }) {
@@ -6,7 +7,8 @@ export default function JiaobeiStep({ jiaobei, onThrow }) {
   const { n, throws, accepted, done } = jiaobei
   const last = throws[n - 1]
   return (
-    <section className="panel space-y-3 p-5" aria-live="polite">
+    <section className="panel jb-panel space-y-3 p-5" aria-live="polite">
+      <BaguaRing />
       <h3 className="text-base font-bold tracking-widest text-amber-200">{t('jb_title')}</h3>
       {!last && <p className="text-sm leading-relaxed text-amber-100/80">{t('jb_hint')}</p>}
 

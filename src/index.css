@@ -912,3 +912,128 @@ body {
   .spirit-light { opacity: 0.6; }
   .spirit-mote { display: none; }
 }
+/* ============================================================
+   v4.1 Haunting made obvious + decorative talismans (R16.8 to 16.13)
+   transform and opacity only; about 25 animated elements at most; reduced motion shows a static picture
+   ============================================================ */
+body {
+  background:
+    radial-gradient(ellipse 60% 24% at 50% 0%, rgba(255, 176, 80, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 34% at 50% 106%, rgba(60, 170, 170, 0.20) 0%, transparent 72%),
+    radial-gradient(ellipse 90% 60% at 50% 0%, #36130c 0%, #200a07 55%, #110504 100%) fixed;
+}
+/* panels let the smoke show through a little; text stays on a dark wood field (AA) */
+.panel {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, rgba(70, 27, 16, 0.86), rgba(40, 14, 8, 0.9));
+}
+
+/* smoke: three wisps at different speeds, thicker, behind the page */
+.night-smoke span {
+  width: 46vw;
+  min-width: 260px;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse 30% 26% at 42% 70%, rgba(235, 228, 210, 0.34), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 58% 40%, rgba(235, 228, 210, 0.28), transparent 72%),
+    radial-gradient(ellipse 26% 24% at 46% 14%, rgba(235, 228, 210, 0.2), transparent 72%);
+}
+.night-smoke span:nth-child(1) { left: -4%; animation-duration: 21s; animation-delay: -4s; }
+.night-smoke span:nth-child(2) { left: 52%; animation-duration: 29s; animation-delay: -17s; }
+.night-smoke span:nth-child(3) { left: 24%; animation-duration: 37s; animation-delay: -26s; width: 36vw; }
+.night-smoke span:nth-child(2) { bottom: -34vh; }
+
+/* low ground mist, in front of the page but pale and faded toward the top */
+.ground-mist { position: fixed; left: 0; right: 0; bottom: 0; height: 24vh; z-index: 4; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, rgba(0,0,0,0.55) 55%, transparent 100%); mask-image: linear-gradient(0deg, #000 0%, rgba(0,0,0,0.55) 55%, transparent 100%); }
+.ground-mist span { position: absolute; bottom: -4vh; left: -25vw; width: 150vw; height: 22vh;
+  background:
+    radial-gradient(ellipse 14% 55% at 12% 70%, rgba(190, 235, 235, 0.34), transparent 72%),
+    radial-gradient(ellipse 18% 60% at 34% 60%, rgba(190, 235, 235, 0.30), transparent 72%),
+    radial-gradient(ellipse 15% 55% at 58% 72%, rgba(190, 235, 235, 0.34), transparent 72%),
+    radial-gradient(ellipse 18% 60% at 82% 62%, rgba(190, 235, 235, 0.28), transparent 72%);
+  animation: mist-drift 38s ease-in-out infinite alternate; }
+.ground-mist span:nth-child(2) { bottom: -7vh; opacity: 0.8; animation-duration: 53s; animation-direction: alternate-reverse; }
+@keyframes mist-drift { from { transform: translate3d(-9vw, 0, 0); } to { transform: translate3d(9vw, 0, 0); } }
+
+/* teal edge vignette behind the content, always on */
+.night-vignette { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 80% 78% at 50% 46%, transparent 38%, rgba(18, 112, 140, 0.30) 78%, rgba(14, 128, 150, 0.52) 100%); }
+.ghost-vignette { background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 50%, rgba(30, 150, 190, 0.45) 100%); }
+
+/* hitodama: pale blue spirit lights drifting up across the page */
+.spirit-lights { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.orb { position: absolute; bottom: -4vh; width: var(--s, 7px); height: var(--s, 7px); border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #f2fffd 0%, #9be9e6 35%, rgba(90, 200, 220, 0.0) 72%);
+  animation: orb-float 28s linear infinite; }
+.orb::after { content: ""; position: absolute; inset: -220%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 225, 230, 0.34), transparent 66%); }
+@keyframes orb-float {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 0.95; }
+  35% { transform: translate3d(5vw, -38vh, 0); opacity: 0.55; }
+  60% { transform: translate3d(-3vw, -66vh, 0); opacity: 0.95; }
+  90% { opacity: 0.6; }
+  100% { transform: translate3d(4vw, -106vh, 0); opacity: 0; }
+}
+
+/* ghost-fire lanterns: bigger, teal-lit inside red paper, with a halo */
+.lantern { width: 3.1rem; height: 3.9rem; }
+.lantern-l { left: 3.4rem; }
+.lantern::after {
+  inset: 0.3rem 0 0.3rem;
+  background:
+    linear-gradient(180deg, #d9a441 0 0.25rem, transparent 0.25rem calc(100% - 0.25rem), #d9a441 calc(100% - 0.25rem)),
+    radial-gradient(ellipse 62% 66% at 50% 52%, #e6fffb 0%, #55e0d6 26%, #139aa6 52%, #4f1a14 86%, #35100c 100%);
+  box-shadow: inset 0 0 8px rgba(20, 6, 3, 0.7);
+}
+.lantern-ghost { top: 20%; height: 62%; width: 62%; margin-left: -31%;
+  background: radial-gradient(ellipse 52% 62% at 50% 64%, rgba(244, 255, 253, 1) 0%, rgba(150, 250, 238, 0.85) 38%, rgba(60, 200, 210, 0) 76%); }
+.lantern-ghost::after { inset: -150%; background: radial-gradient(circle, rgba(90, 225, 225, 0.52) 0%, rgba(60, 190, 215, 0.2) 35%, transparent 62%); }
+.lantern .lantern-ghost { z-index: 2; }
+@media (min-width: 640px) {
+  .lantern { width: 4.6rem; height: 5.8rem; }
+  .lantern-l { left: 10%; }
+  .lantern-r { right: 10%; }
+}
+/* two more spirit lanterns at the sides of the page, desktop only */
+.lantern-s { display: none; position: fixed; z-index: 3; top: 36vh; width: 3.6rem; height: 4.6rem; transform-origin: 50% calc(-36vh); }
+.lantern-s::before { top: -36vh; height: 36vh; }
+.lantern-sl { left: 0.6vw; animation-delay: -1.3s; }
+.lantern-sr { right: 0.6vw; animation-delay: -3.9s; }
+@media (min-width: 1180px) { .lantern-s { display: block; } }
+
+/* talismans */
+.fu { display: block; height: auto; filter: none; }
+.fu-row { position: absolute; inset: 0 0 auto 0; height: 0; pointer-events: none; z-index: 2; }
+.fu-h { position: absolute; top: 0; width: 2.1rem; transform-origin: 50% 0; animation: fu-sway 6.5s ease-in-out infinite alternate; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.55)); }
+.fu-1 { left: 0.5rem; }
+.fu-4 { right: 0.5rem; top: 3rem; animation-delay: -3.1s; }
+.fu-2, .fu-3 { display: none; }
+@keyframes fu-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+@media (min-width: 640px) {
+  .fu-h { width: 3.1rem; }
+  .fu-1 { left: 2%; } .fu-2 { display: block; left: 19%; animation-delay: -1.7s; }
+  .fu-3 { display: block; right: 19%; animation-delay: -4.4s; } .fu-4 { right: 2%; top: 0; }
+}
+.fu-tile { position: absolute; right: 5%; top: -6%; width: 22%; z-index: 1; transform: rotate(8deg); opacity: 0.92; pointer-events: none; }
+.fu-burn { transform-box: fill-box; transform-origin: 50% 50%; animation: fu-burn 2.4s ease-in-out infinite; }
+@keyframes fu-burn { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+.fu-stamp { position: absolute; z-index: 3; left: 50%; top: 50%; width: 62%; margin: -31% 0 0 -31%; pointer-events: none; opacity: 0.95; }
+.slip-wrap { position: relative; }
+.slip-wrap > .fu-slip { position: absolute; z-index: 3; right: -0.7rem; top: 7.2rem; width: 1.9rem; transform: rotate(7deg); pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); }
+.slip-wrap > .fu-chi { position: absolute; z-index: 3; left: -0.5rem; bottom: -0.6rem; width: 2.9rem; transform: rotate(-9deg); pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4)); }
+.jb-panel { overflow: hidden; }
+.bagua-ring { position: absolute; z-index: 0; right: -1.6rem; top: -1.6rem; width: 9rem; opacity: 0.42; pointer-events: none; }
+.jb-panel > :not(.bagua-ring) { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .night-smoke span { animation: none !important; opacity: 0.85; }
+  .night-smoke span:nth-child(1) { transform: translate3d(0, -34vh, 0); }
+  .night-smoke span:nth-child(2) { transform: translate3d(5vw, -22vh, 0); }
+  .night-smoke span:nth-child(3) { transform: translate3d(-2vw, -48vh, 0); }
+  .ground-mist span, .fu-h, .fu-burn, .lantern-s { animation: none !important; }
+  .orb { animation: none !important; opacity: 0.85; transform: none; }
+  .orb:nth-child(2n) { bottom: 38vh; } .orb:nth-child(3n) { bottom: 62vh; } .orb:nth-child(1) { bottom: 18vh; } .orb:nth-child(5) { bottom: 80vh; }
+}
