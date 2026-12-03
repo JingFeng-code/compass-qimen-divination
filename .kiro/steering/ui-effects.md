@@ -25,17 +25,23 @@ fileMatchPattern: "src/**/*.{css,jsx}"
 
 ## Eight gates
 - Each of the eight gates has its own colour family and motion. Do not make two gates share an effect:
-  - Open: emerald, expanding light ripple.
+  - Open: champagne gold, light rays.
   - Rest: deep indigo, slow breathing glow and a quiet ripple.
   - Life: bright green, light motes rising upward.
   - Harm: crimson, short jolt and red pulse (a lantern flaring, not blood).
-  - Block: dark purple, double border and two curtains closing inward.
-  - Scenery: warm gold, candle flicker.
+  - Block: slate iron, chains and dull stone glow.
+  - Scenery: orange flame flicker and sparks.
   - Death: cold silver-grey, incense ash falling downward and a contracting pulse.
-  - Fright: amber-yellow, fast flash, light sweep and edge tremble.
+  - Fright: violet-white lightning flash and light sweep.
 - Unselected gates stay dim and quiet so the active gate is obvious at a glance.
 - Text must keep contrast on the aged-paper slip: dark ink (`#33230e`) on warm paper, cinnabar only for the seal and cipher code.
 - Check 390px wide screens: no horizontal overflow, no overlapping buttons.
+
+## Every gate has a signature talisman and effect (R16.14)
+- The lit tile carries a decorative talisman (reuse `Talisman` with a `theme`) plus one effect layer (`.gx-*`). Death is the quality bar: ghost fire and a torn, blue-burning strip.
+  - Open: gold 開 talisman, golden rays from the top edge. Rest: deep-blue 水, water rings and drifting drops. Life: green 生, leaf motes rising. Harm: red 傷 with a tear, red crack flash and embers. Block: iron-grey 杜 with a bar, chain lines and a dull stone glow (never red). Scenery: orange 火, flame and sparks. Fright: violet-white 雷, lightning edge flash, at most 2 flashes per second. Death: 鎮, blue ghost fire.
+- Never cover the gate glyph or label; pointer-events none; transform and opacity only; reduced motion = static talisman and colour.
+- The void-palace marker is a pale grey-blue dusty strip with 空. It must not look like a gate talisman or the red seal.
 
 ## Haunting must be obvious (R16.8 to 16.13)
 - A stranger should say "haunted temple at night" within 3 seconds, in a screenshot and on video. Subtle is a failure. Still no gore, no jump scares, no sound.
