@@ -8,6 +8,12 @@ The app never explains the slip. It hands you a ready-made prompt, and **any AI*
 
 > Entertainment only. This is an experimental cultural divination, not a prediction. It is not medical, legal or investment advice. The chart is a **simplified** Qimen Dunjia, not a full professional chart.
 
+![Setup screen: time, place, facing compass and question](docs/screenshots/01-setup.png)
+
+![Reading panel with the eight-facings ring and the You and Matter marks](docs/screenshots/02-reading.png)
+
+![Final fortune slip card after a holy jiaobei throw](docs/screenshots/03-slip.png)
+
 ## Try it
 
 ```bash
@@ -86,3 +92,6 @@ MIT. See `LICENSE`.
 ---
 
 **中文簡介：** 輸入時間、經緯度、面朝方位與所問之事，搖籤筒起一局簡化奇門遁甲，並逐步顯示每項輸入如何影響盤面（九星、八神、大勢、猜忌、為何抽到這支籤），落入八門之一，抽出 24 支故事籤中的一支，吉凶有高有低。籤詩帶有暗號，介面不說破，一鍵複製「籤詩＋暗號＋解籤提示詞」，交給任何 AI 解讀。純前端，無後端，無內建 LLM。右上角可切換 EN / 中。僅供娛樂，非醫療、法律或投資建議。
+
+Fonts: Noto Serif TC and Ma Shan Zheng, SIL Open Font License 1.1, bundled via [Fontsource](https://fontsource.org) and subset to the characters this app uses (
+pm run fonts rebuilds the subset).
