@@ -50,3 +50,9 @@
 - [x] UI: FacingCompare, you/matter marks and row, JiaobeiStep with animation and reduced-motion fallback; EN/ZH keys
 - [x] README and SUBMISSION updated
 - [x] Desktop and 390px screenshots, EN and ZH, reduced motion
+
+## v4 Night-temple atmosphere (R16)
+- [x] Spec (R16, design) and steering updated first
+- [x] Smoke, ghost-fire lanterns, Death/Fright ghost fire and vignette, spirit lights, ghost-blue doubt gauge
+- [x] EN/ZH tagline; reduced-motion fallbacks; perf compared with the 4x CPU throttle script
+- [x] README, SUBMISSION, DEMO_SCRIPT and screenshots updated

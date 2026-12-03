@@ -6,11 +6,17 @@ fileMatchPattern: "src/**/*.{css,jsx}"
 # UI effect rules (loaded when editing styles or components)
 
 ## Temple look
-- Palette: lacquer red-brown background, vermilion and gold trim, warm paper slips, brass compass. No cold black or horror greys for the page itself.
+- Palette: lacquer red-brown background, vermilion and gold trim, warm paper slips, brass compass. No cold black or horror greys for the page itself; cold blue-green appears only as small ghost-fire accents.
 - Page furniture: hanging lanterns that sway gently, a faint incense glow at the top, a lacquered slip tube (籤筒) for the casting step.
 - Casting ceremony: the tube shakes while the inputs are read out one by one (time, place, facing, question). The chart lights circle and settle on the fallen gate. Then the analysis rows appear in order: gate, star, deity, trend, suspicion, slip choice. A Skip control is always available.
 - Analysis rows show real engine numbers only. Each row has a one-line "because" in plain words.
 - Reduced motion: no shaking, no sway, no staggered reveals; show the final state at once.
+
+## Night temple (R16)
+- Warm and calm temple at night, eerie but not gory. Allowed: incense smoke, ghost-fire, spirit lanterns, paper-offering feel. Not allowed: skulls, blood, jump scares, loud effects, sound.
+- Animate only transform and opacity. At most about 12 animated elements at once. No filter, box-shadow or background-position animation.
+- Smoke stays behind text, low opacity. Ghost-blue marks meaning: doubt >= 7, void palaces, Death and Fright Gates.
+- Reduced motion: no drift or flicker, a faint static glow.
 
 ## Reading panel extras
 - Facing ring: 3x3 compass layout, chosen facing outlined, best facing with a gold mark; readable at 390px.

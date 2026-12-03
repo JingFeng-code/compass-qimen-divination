@@ -54,8 +54,8 @@
 11.5 The analysis explains how the chart was built. It does not explain what the slip means (R3.3 still holds).
 
 ## R12. Temple tone
-12.1 The look is a Taiwanese temple and a fortune-teller's room: incense glow, vermilion and gold, lacquered wood, paper, lanterns, a slip tube. No horror imagery or wording.
-12.2 The README and the submission text present the project as a temple slip draw. Halloween appears only lightly (the Gates of Life and Death).
+12.1 The look is a Taiwanese temple and a fortune-teller's room: incense glow, vermilion and gold, lacquered wood, paper, lanterns, a slip tube. No gore or horror imagery or wording. The temple at night (R16) is the only 'haunting' layer allowed.
+12.2 The README and the submission text present the project as a temple slip draw. Halloween appears through the night-temple atmosphere (R16) and the Gates of Life and Death.
 
 ## R10. Disclaimer
 An entertainment-only notice is always visible: experimental, not a prediction, not medical, legal or investment advice. The README states that the chart is a simplified Qimen Dunjia.
@@ -81,3 +81,12 @@ An entertainment-only notice is always visible: experimental, not a prediction, 
 15.5 The throw shows a small animation. With `prefers-reduced-motion` it shows the result at once.
 15.6 The accepted (or last) slip is the one used by the PNG, the copied prompt and the share link. The cipher `NO` field equals that slip's number. The share link carries the number of throws (`j`) so it opens on the same final slip.
 15.7 The tone stays temple-like and warm. A refused slip is not a bad omen.
+
+## R16. Night-temple atmosphere
+16.1 The room is a temple at night: warm and calm, eerie but not gory. Allowed: drifting incense smoke, ghost-fire (pale blue-green spirit flames), faint spirit lanterns, a Ghost Festival (paper offerings) feeling. Not allowed: skulls, blood, jump scares, loud effects, sound.
+16.2 Slow incense smoke drifts in the background and above the slip tube. It sits behind all text and never lowers text contrast below readable.
+16.3 The two hanging lanterns keep their warm red glow and gain a pale blue-green ghost flame that flickers slowly.
+16.4 When the Death Gate or Fright Gate is active, its tile shows pale blue ghost fire and the page gets a faint blue-tinted vignette. The existing ash and flash effects stay.
+16.5 The haunting elements carry meaning: the doubt gauge glows ghost-blue when suspicion is 7 or more; void palaces show a faint spirit light; during the shake, candle flames lean and a few spirit lights drift up. Visual only, no sound.
+16.6 Only transform and opacity are animated, about 12 animated elements at most. Under prefers-reduced-motion the smoke and lights do not move; a faint static glow remains.
+16.7 The title line frames the app as a temple at night (EN and ZH). Product text stays calm, not scary.
