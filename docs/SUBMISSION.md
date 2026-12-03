@@ -39,7 +39,7 @@ The direction changed in the last days, from a dark look to a warm temple and fo
   - run the tests when the engine, cipher, data or i18n files are saved;
   - check that no user-facing string was hard-coded instead of going through the i18n table;
   - check slip tension when a slip is edited: trend matches the gate, suspicion names a concrete doubt, every gate keeps at least two slips.
-- **Tests**: 21 Vitest tests cover determinism, time dependence, timezone independence, the spread of trend and suspicion (600 casts, fewer than 2% land on 9/9), every gate reachable, slip library completeness, cipher format, the AI prompt, English/Chinese key parity and share-link round trip.
+- **Tests**: 30 Vitest tests cover determinism, time dependence, timezone independence, the spread of trend and suspicion (600 casts, fewer than 2% land on 9/9), every gate reachable, slip library completeness, cipher format, the AI prompt, English/Chinese key parity and share-link round trip.
 - **Iterative building in Kiro**: the slip library, casting engine, cipher, compass, paper-slip design, eight gate effects, responsive layout, English/Chinese UI and sharing features were built and revised in Kiro over several rounds.
 ## Challenges
 - **A shared link must give the same slip anywhere.** The first engine read the viewer's local clock, so the same link in another timezone gave a different slip. The fix was to pass the casting timezone offset into the engine and read local time from it. A test now covers it.
