@@ -5,7 +5,7 @@ export const STRINGS = {
   en: {
     docTitle: 'Compass Qimen Divination',
     tag: 'Heaven · Earth · Humanity',
-    subtitle: 'Draw a temple fortune slip, read from your time, place and facing',
+    subtitle: 'A midnight temple fortune slip, read from your time, place and facing',
     steps: ['Set up', 'Reading', 'Fortune slip'],
     c1Title: "Heaven's Time", c1Hint: 'Taken the moment you cast the chart',
     dayWord: 'day', hourWord: 'hour', hourOf: 'Hour of {zhi}',
@@ -79,7 +79,7 @@ export const STRINGS = {
   zh: {
     docTitle: '方位經緯奇門占卜',
     tag: '天 時 · 地 利 · 人 和',
-    subtitle: '依你的時間、所在與面向，於廟中抽一支籤',
+    subtitle: '子夜廟中，依你的時間、所在與面向，抽一支籤',
     steps: ['起局設定', '盤面推演', '籤詩'],
     c1Title: '天時', c1Hint: '每次起局即時取用當下時間',
     dayWord: '日', hourWord: '時', hourOf: '{zhi}時',

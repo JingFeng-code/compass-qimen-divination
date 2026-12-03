@@ -8,6 +8,7 @@ export default function SlipTube({ shaking }) {
     // 每支竹籤放在自己的 HTML 層上，動畫只作用於該層（compositor）；
     // 若直接動畫 SVG 內的 <g>，每一幀都會重算 SVG 版面與重繪。
     <div className={`relative mx-auto h-40 w-32 ${shaking ? 'tube-shake' : ''}`} aria-hidden="true">
+      <span className="tube-smoke" />
       {sticks.map((s, i) => (
         <span key={i} className="tube-stick absolute inset-0 block" style={{ animationDelay: `${i * 90}ms` }}>
           <svg viewBox="0 0 120 150" className="h-full w-full">

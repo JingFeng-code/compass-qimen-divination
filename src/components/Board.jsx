@@ -38,6 +38,8 @@ export default function Board({ activeDoor, scanDoor, facing, casting, marks }) 
             .filter(Boolean).join(' ')
           return (
             <div key={p.dir} className={cls} aria-label={`${dirShort(p.dir, lang)} ${gateName(p.door, lang)}${lit ? ' *' : ''}${isYou ? ` ${t('mark_you')}` : ''}${isMatter ? ` ${t('mark_matter')}` : ''}${isVoid ? ` ${t('mark_void')}` : ''}`}>
+              {lit && (p.door === '死' || p.door === '驚') && <span className="ghost-flame" aria-hidden="true" />}
+              {isVoid && <span className="spirit-light" aria-hidden="true" />}
               {(isYou || isMatter || isVoid) && (
                 <span className="palace-marks">
                   {isYou && <span className="mark mark-you">{t('mark_you')}</span>}

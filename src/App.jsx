@@ -243,14 +243,17 @@ export default function App() {
 
   const stepIndex = stage === 'setup' ? 0 : stage === 'poem' ? 2 : 1
   const facingDoor = DOOR_BY_DIR[facing]
+  const ghostGate = cast && (cast.door === '死' || cast.door === '驚')
   const boardHiddenOnMobile = stage === 'setup' || stage === 'poem'
 
   return (
     <div className="min-h-screen text-[#e8dcc0]">
+      <div className="night-smoke" aria-hidden="true"><span /><span /></div>
+      {ghostGate && (stage === 'plate' || stage === 'poem') && <div className="ghost-vignette" aria-hidden="true" />}
       <header className="relative px-6 pb-2 pt-14 text-center sm:pt-8">
         <LangToggle />
-        <span className="lantern lantern-l" aria-hidden="true" />
-        <span className="lantern lantern-r" aria-hidden="true" />
+        <span className="lantern lantern-l" aria-hidden="true"><i className="lantern-ghost" /></span>
+        <span className="lantern lantern-r" aria-hidden="true"><i className="lantern-ghost" /></span>
         <p className="text-xs tracking-[0.5em] text-amber-300/60">{t('tag')}</p>
         <h1 className="font-brush mt-1 text-3xl tracking-[0.12em] text-amber-200 sm:text-5xl sm:tracking-[0.25em]" style={{ textShadow: '0 2px 14px rgba(224,184,88,.35)' }}>
           方位經緯奇門占卜
@@ -311,7 +314,11 @@ export default function App() {
 
             {stage === 'casting' && (
               <section className="panel p-6 sm:p-8" aria-live="polite">
-                <SlipTube shaking />
+                <div className="relative">
+                  <SlipTube shaking />
+                  <span className="candle candle-l" aria-hidden="true" /><span className="candle candle-r" aria-hidden="true" />
+                  <span className="spirit-mote m1" aria-hidden="true" /><span className="spirit-mote m2" aria-hidden="true" /><span className="spirit-mote m3" aria-hidden="true" />
+                </div>
                 <p className="font-brush mt-2 text-center text-3xl tracking-widest text-amber-200">{t('casting')}</p>
                 <p className="mb-5 mt-2 text-center text-sm text-amber-100/60">{t('castingSub')}</p>
                 {pending && <Analysis cast={pending} count={revealN} stagger={99} />}
