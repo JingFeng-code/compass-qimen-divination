@@ -573,7 +573,7 @@ header { position: relative; }
   pointer-events: none;
 }
 .lantern-l { left: 0.6rem; }
-.lantern-r { right: 0.6rem; top: 2.8rem; animation-delay: -2.7s; }
+.lantern-r { display: none; right: 0.6rem; top: 2.8rem; animation-delay: -2.7s; }
 .lantern::before { /* 吊繩與上蓋 */
   content: "";
   position: absolute;
@@ -600,7 +600,7 @@ header { position: relative; }
 @media (min-width: 640px) {
   .lantern { width: 3rem; height: 3.8rem; }
   .lantern-l { left: 8%; }
-  .lantern-r { right: 8%; top: 0; }
+  .lantern-r { display: block; right: 8%; top: 0; }
 }
 
 .tube-shake { animation: tube-shake 0.42s ease-in-out infinite; transform-origin: 50% 92%; }
