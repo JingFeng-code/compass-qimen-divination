@@ -1,6 +1,6 @@
 # Compass Qimen Divination · 方位經緯奇門占卜
 
-A temple fortune-slip draw with a fortune-teller's reading room. Give it **a time, a place, a facing direction and a question**. It casts a simplified Qimen Dunjia ("Strange Gates") chart, shows you step by step how each input shaped the chart, lands on one of the Eight Gates, and draws one of 24 story-based slips written in archaic Chinese verse with a hidden cipher. Results range from great fortune to doubtful.
+A temple fortune-slip draw with a fortune-teller's reading room, set in a **temple at night**: incense smoke drifts, ghost-fire flickers in the lanterns, and the ghost fire marks doubt, the void palaces and the Death and Fright Gates. Eerie, never gory. Give it **a time, a place, a facing direction and a question**. It casts a simplified Qimen Dunjia ("Strange Gates") chart, shows you step by step how each input shaped the chart, lands on one of the Eight Gates, and draws one of 24 story-based slips written in archaic Chinese verse with a hidden cipher. Results range from great fortune to doubtful.
 
 The app never explains the slip. It hands you a ready-made prompt, and **any AI** (ChatGPT, Claude, Gemini, a local model) can decode the cipher and read it for you.
 
@@ -8,11 +8,11 @@ The app never explains the slip. It hands you a ready-made prompt, and **any AI*
 
 > Entertainment only. This is an experimental cultural divination, not a prediction. It is not medical, legal or investment advice. The chart is a **simplified** Qimen Dunjia, not a full professional chart.
 
-![Setup screen: time, place, facing compass and question](docs/screenshots/01-setup.png)
+![Setup screen: time, place, facing compass and question](docs/screenshots/01-setup.jpg)
 
-![Reading panel with the eight-facings ring and the You and Matter marks](docs/screenshots/02-reading.png)
+![Reading panel with the eight-facings ring and the You and Matter marks](docs/screenshots/02-reading.jpg)
 
-![Final fortune slip card after a holy jiaobei throw](docs/screenshots/03-slip.png)
+![Final fortune slip card after a holy jiaobei throw](docs/screenshots/03-slip.jpg)
 
 ## Try it
 
@@ -60,6 +60,7 @@ The copy button gives: decoding table + slip story and verse + seal + code + you
 - 24 slips, every one of the eight gates has at least 2 different stories
 - Eight Gates chart (3x3) with a distinct colour and motion for each gate
 - Interactive compass (click, drag, slider, phone compass)
+- Night-temple atmosphere: drifting incense smoke, blue-green ghost-fire lanterns, ghost fire on the Death and Fright Gates, spirit lights on void palaces, and a ghost-blue glow on the doubt gauge when doubt is 7 or more. Visual only, no sound, no gore
 - Temple look: lacquer and gold, lanterns, a bamboo slip tube that shakes while your inputs are read out
 - Visible reading of the chart, nine-segment gauges, aged-paper slip card
 - English / Chinese toggle (top right). Verses stay Chinese. Each slip has an English title

@@ -745,7 +745,7 @@ body {
   width: 38vw;
   min-width: 220px;
   height: 90vh;
-  background: radial-gradient(ellipse 45% 50% at 50% 50%, rgba(225, 210, 185, 0.10), rgba(225, 210, 185, 0.04) 55%, transparent 75%);
+  background: radial-gradient(ellipse 45% 50% at 50% 50%, rgba(225, 210, 185, 0.17), rgba(225, 210, 185, 0.07) 55%, transparent 75%);
   opacity: 0;
   animation: smoke-rise 26s linear infinite;
   will-change: transform, opacity;
@@ -836,7 +836,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(40, 120, 150, 0.20) 100%);
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(40, 130, 165, 0.34) 100%);
   animation: vignette-breathe 7s ease-in-out infinite;
 }
 @keyframes vignette-breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }

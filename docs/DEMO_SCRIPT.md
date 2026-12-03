@@ -6,10 +6,10 @@ Core message: this is not a random draw. Your time, place, facing and question a
 
 | Time | Show | Say (short) |
 |---|---|---|
-| 0:00-0:12 | Title page: lanterns, lacquer wood, gold title | "In a Taiwanese temple you shake a bamboo tube, a paper slip falls out, and someone helps you read it. This is that, on the web." |
+| 0:00-0:12 | Title page at night: incense smoke drifting, ghost-fire flickering in the lanterns, lacquer wood, gold title | "In a Taiwanese temple you shake a bamboo tube, a paper slip falls out, and someone helps you read it. This is that, on the web." |
 | 0:12-0:28 | Drag the compass to a direction. Type a real question. Toggle EN / 中 once | "I give it four things: time, place, the way I face, and my question. All of it runs in the browser. No server, no built-in AI." |
 | 0:28-0:45 | Press Shake the Tube. The tube shakes while each input is read out | "It does not just pick a slip. It reads each input out, one by one." |
-| 0:45-1:15 | Reading panel. Scroll slowly: time, place, facing, question hash, fallen gate, star, deity, trend sum | "Here is the work. The hour sets the gate. Place and facing turn the wheel. My question is hashed in. A star and a deity adjust the result. Trend is 6 plus 2 plus 1 plus 0, so 9." |
+| 0:45-1:15 | Reading panel. Scroll slowly: time, place, facing, question hash, fallen gate, star, deity, trend sum | "If the gate is Death or Fright, linger on the pale blue ghost fire on the tile and the faint blue edge: it marks that gate. Point at the spirit light on a void palace. Here is the work. The hour sets the gate. Place and facing turn the wheel. My question is hashed in. A star and a deity adjust the result. Trend is 6 plus 2 plus 1 plus 0, so 9." |
 | 1:15-1:40 | **Eight facings ring.** Tap two other facings, show the gate and grade change. | "Same time, same place, same question. Only the facing changes, and the chart changes. This is real analysis, not a random draw." |
 | 1:40-2:00 | **You and the matter.** Point to the You and Matter marks and the muted Void palaces. Read the row. | "This mark is me. This mark is the matter I asked about. The app reads how they relate: one feeds the other, or one holds the other back." |
 | 2:00-2:12 | Point at the grade box and the gate nature line | "The gate is only the starting point. The final grade can be better or worse. Not every slip is bad." |

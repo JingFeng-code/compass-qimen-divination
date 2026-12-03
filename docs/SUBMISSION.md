@@ -6,10 +6,10 @@ Paste each section into the Devpost form. Lines marked **[YOU]** need a fact onl
 Compass Qimen Divination · 方位經緯奇門占卜
 
 ## Tagline
-A Taiwanese-temple fortune-slip draw. Shake the tube, watch the chart being read from your time, place and facing, then take home a cipher slip that any AI can read.
+A midnight-temple fortune-slip draw. Shake the tube, watch the chart being read from your time, place and facing, then take home a cipher slip that any AI can read.
 
 ## Category
-Suggested: **Costume Contest** (the interface is the product: a lacquered temple room with lanterns, a slip tube, aged paper, a brass compass and eight gate effects). Confirm the category name on the 2026 rules page before you pick.
+Suggested: **Costume Contest** (the interface is the product: a lacquered temple room with lanterns, a slip tube, aged paper, a brass compass and eight gate effects). The haunting layer is a temple at night, and each spooky element carries meaning: ghost fire marks the Death and Fright Gates, void palaces glow with a faint spirit light, and the doubt gauge turns ghost-blue when doubt is 7 or more. Incense smoke and ghost-fire lanterns set the mood. It is eerie but not gory, with no sound. Confirm the category name on the 2026 rules page before you pick.
 
 ## Project dates
 Started on 2026-12-02, inside the Submission Period. The git history in the repository shows every step.
@@ -17,7 +17,7 @@ Started on 2026-12-02, inside the Submission Period. The git history in the repo
 ## Inspiration
 Taiwanese temples give out short verses on paper slips. People read them with a priest, or with a friend who half-remembers the story behind each one. I wanted the same feeling on the web: the tube, the shake, the slip that falls, and a verse you take to someone else to decode. Slips range from great fortune to doubtful, and each keeps one small point to look at twice, like a temple slip does.
 
-For Halloween, a light link: Qimen Dunjia ("Strange Gates") has eight gates, and two of them are the Gate of Life and the Gate of Death.
+I set it in a temple at midnight, with the feeling of the Ghost Festival: incense smoke, paper offerings, pale spirit flames in the lanterns. It is calm and a little eerie, not a horror show. For Halloween, a light link: Qimen Dunjia ("Strange Gates") has eight gates, and two of them are the Gate of Life and the Gate of Death.
 
 ## What it does
 - You give a time (taken at the second you shake the tube), a place (GPS or latitude/longitude), a facing direction (click, drag a compass, slider, or phone compass) and a question.
