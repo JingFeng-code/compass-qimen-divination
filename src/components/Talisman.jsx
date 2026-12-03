@@ -2,6 +2,29 @@
 // They are not working charms and carry no meaning for the reading. All are aria-hidden.
 const INK = '#b3261a'
 const PAPER = '#ecc94b'
+// Colour sets for the gate talismans (paper gradient, edge, ink, burn glow). `paper` is the original yellow strip.
+const THEMES = {
+  paper: { paper: ['#d9b23a', PAPER, '#d3a82f'], edge: '#8a6a1a', ink: INK, glow: ['#d6fff6', '#4fd6d0', '#2a8fc9'] },
+  kai: { paper: ['#e0b52e', '#fff0a0', '#d6a21e'], edge: '#7a5410', ink: '#9a2a10', glow: ['#fff6c0', '#ffd24a', '#e89a10'] },
+  xiu: { paper: ['#1b3a78', '#3566b6', '#183266'], edge: '#9fc4f0', ink: '#d9edff', glow: ['#e0f4ff', '#6aaaf0', '#2a5ac9'] },
+  sheng: { paper: ['#2a8236', '#5ec65c', '#27742f'], edge: '#164e1c', ink: '#f0fff0', glow: ['#e0ffd8', '#6ee060', '#2aa030'] },
+  shang: { paper: ['#b02416', '#e44c32', '#9a1c10'], edge: '#5a0c06', ink: '#fff0d0', glow: ['#fff0c8', '#ff7a3a', '#d82a10'], mark: 'crack' },
+  du: { paper: ['#444a52', '#6e7680', '#3a4048'], edge: '#1c2026', ink: '#111418', glow: ['#cfd6de', '#7a838e', '#3a4048'], mark: 'bar' },
+  jing: { paper: ['#e0620f', '#ffb347', '#d2540a'], edge: '#7a2c06', ink: '#6e1604', glow: ['#fff0c0', '#ffa030', '#e04a0a'] },
+  jing2: { paper: ['#6446bd', '#ece6ff', '#5638a6'], edge: '#2e1a78', ink: '#2a1470', glow: ['#ffffff', '#b8a0ff', '#6a48d8'] },
+}
+// One talisman per gate: glyph, trigram of its palace, theme. Death keeps the torn yellow strip with blue ghost fire.
+export const GATE_TALISMAN = {
+  開: { chars: ['開'], tri: 'qian', theme: 'kai' },
+  休: { chars: ['水'], tri: 'kan', theme: 'xiu' },
+  生: { chars: ['生'], tri: 'gen', theme: 'sheng' },
+  傷: { chars: ['傷'], tri: 'zhen', theme: 'shang', torn: true },
+  杜: { chars: ['杜'], tri: 'xun', theme: 'du' },
+  景: { chars: ['火'], tri: 'li', theme: 'jing' },
+  驚: { chars: ['雷'], tri: 'dui', theme: 'jing2' },
+  死: { chars: ['鎮'], tri: 'kun', theme: 'paper', torn: true },
+}
+
 const GLYPH_FONT = '"Ma Shan Zheng", "Noto Serif TC", serif'
 
 // Three-line trigram: true = solid line, false = broken line.
@@ -22,7 +45,10 @@ function Trigram({ kind, x, y, w = 20, gap = 4, h = 2.4, color = INK }) {
 
 // A hanging yellow paper strip: red bars, cinnabar glyphs, trigram, tassel. `torn` gives a ragged lower edge
 // with a blue burning edge (the burn is a gradient strip whose opacity pulses, set in CSS by .fu-burn).
-export function Talisman({ chars = ['敕', '令'], tri = 'qian', torn = false, cord = 0, className = '' }) {
+export function Talisman({ chars = ['敕', '令'], tri = 'qian', torn = false, cord = 0, className = '', theme = 'paper' }) {
+  const th = THEMES[theme] || THEMES.paper
+  const INK = th.ink
+  const pid = `${theme}${torn ? 't' : 'n'}`
   const n = chars.length
   const size = n >= 4 ? 13 : n === 3 ? 17 : 24
   const step = n >= 4 ? 15 : n === 3 ? 19 : 26
@@ -34,33 +60,41 @@ export function Talisman({ chars = ['敕', '令'], tri = 'qian', torn = false, c
   return (
     <svg className={`fu ${className}`} viewBox={`0 ${-cord} 48 ${134 + cord}`} aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={`fu-p${torn ? 't' : 'n'}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#d9b23a" />
-          <stop offset="0.5" stopColor={PAPER} />
-          <stop offset="1" stopColor="#d3a82f" />
+        <linearGradient id={`fu-p${pid}`} x1="0" x2="1">
+          <stop offset="0" stopColor={th.paper[0]} />
+          <stop offset="0.5" stopColor={th.paper[1]} />
+          <stop offset="1" stopColor={th.paper[2]} />
         </linearGradient>
       </defs>
       <line x1="24" y1={-cord} x2="24" y2="8" stroke="#c9a24a" strokeWidth="1.2" />
-      <path d={edge} fill={`url(#fu-p${torn ? 't' : 'n'})`} stroke="#8a6a1a" strokeWidth="0.6" />
+      <path d={edge} fill={`url(#fu-p${pid})`} stroke={th.edge} strokeWidth="0.6" />
       <rect x="5" y="8" width="38" height="4" fill={INK} />
       <path d="M12 17 Q24 13 36 17 M12 22 Q24 18 36 22" fill="none" stroke={INK} strokeWidth="1.1" />
       <g fill={INK} fontFamily={GLYPH_FONT} fontSize={size} textAnchor="middle" fontWeight="700">
         {chars.map((c, i) => <text key={i} x="24" y={y0 + i * step}>{c}</text>)}
       </g>
-      <Trigram kind={tri} x={14} y={bottom - 16} />
+      <Trigram kind={tri} x={14} y={bottom - 16} color={INK} />
+      {th.mark === 'crack' && <path d="M43 40 L31 58 L36 60 L21 82 L27 84 L5 108" fill="none" stroke="#2a0805" strokeWidth="2.2" />}
+      {th.mark === 'bar' && (
+        <g>
+          <rect x="3" y="58" width="42" height="9" fill="#14171b" stroke="#8c949e" strokeWidth="0.8" />
+          <rect x="19" y="52" width="10" height="21" rx="2" fill="#2a2f36" stroke="#8c949e" strokeWidth="0.8" />
+          <circle cx="24" cy="62.5" r="2" fill="#8c949e" />
+        </g>
+      )}
       {!torn && <rect x="5" y={bottom - 4} width="38" height="4" fill={INK} />}
       {!torn && (
         <g stroke={INK} strokeWidth="1.3" fill="none">
           <line x1="18" y1={bottom} x2="16" y2="131" /><line x1="24" y1={bottom} x2="24" y2="133" /><line x1="30" y1={bottom} x2="32" y2="131" />
         </g>
       )}
-      {torn && <rect className="fu-burn" x="3" y={bottom - 12} width="42" height="18" rx="9" fill="url(#fu-burn-g)" />}
+      {torn && <rect className="fu-burn" x="3" y={bottom - 12} width="42" height="18" rx="9" fill={`url(#fu-burn-${theme})`} />}
       {torn && (
         <defs>
-          <radialGradient id="fu-burn-g" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#d6fff6" stopOpacity="0.95" />
-            <stop offset="0.5" stopColor="#4fd6d0" stopOpacity="0.7" />
-            <stop offset="1" stopColor="#2a8fc9" stopOpacity="0" />
+          <radialGradient id={`fu-burn-${theme}`} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor={th.glow[0]} stopOpacity="0.95" />
+            <stop offset="0.5" stopColor={th.glow[1]} stopOpacity="0.7" />
+            <stop offset="1" stopColor={th.glow[2]} stopOpacity="0" />
           </radialGradient>
         </defs>
       )}
@@ -81,15 +115,18 @@ export function ChiSeal({ className = '' }) {
   )
 }
 
-// Small sealing stamp for a void palace: a short paper strip tilted across the tile, with the glyph 封.
+// Marker for a void palace (xun kong): a pale grey-blue paper tag with swallow-tail ends, dust specks and the glyph 空.
+// Deliberately unlike the gate talismans (hanging yellow or coloured strips) and the red square seal.
 export function SealStamp({ className = '' }) {
   return (
-    <svg className={`fu-stamp ${className}`} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <g transform="rotate(-14 20 20)">
-        <rect x="3" y="11" width="34" height="18" fill={PAPER} stroke="#8a6a1a" strokeWidth="0.8" />
-        <rect x="3" y="11" width="34" height="3" fill={INK} />
-        <rect x="3" y="26" width="34" height="3" fill={INK} />
-        <text x="20" y="25" fill={INK} fontFamily={GLYPH_FONT} fontSize="12" textAnchor="middle" fontWeight="700">封</text>
+    <svg className={`fu-stamp ${className}`} viewBox="0 0 64 36" aria-hidden="true" focusable="false">
+      <g transform="rotate(-9 32 18)">
+        <path d="M2 6 H62 L57 18 L62 30 H2 L7 18 Z" fill="#c6d1db" stroke="#7d8c9a" strokeWidth="1" strokeDasharray="3 2" />
+        <ellipse cx="22" cy="24" rx="14" ry="4" fill="#9fb0bf" opacity="0.35" />
+        <g fill="#6f7f8e" opacity="0.55">
+          <circle cx="13" cy="11" r="0.9" /><circle cx="49" cy="25" r="1" /><circle cx="42" cy="10" r="0.7" /><circle cx="54" cy="16" r="0.8" /><circle cx="19" cy="27" r="0.8" />
+        </g>
+        <text x="32" y="25" fill="#3e4a56" fontFamily={GLYPH_FONT} fontSize="19" textAnchor="middle" fontWeight="700">空</text>
       </g>
     </svg>
   )
