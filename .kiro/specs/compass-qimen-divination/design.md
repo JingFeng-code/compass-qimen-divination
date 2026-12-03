@@ -52,7 +52,7 @@ Written for this project; it is not a full chart.
 ## Jiaobei (R15)
 `src/qimen/jiaobei.js`:
 - `jiaobeiThrow(seed, k)`: `h = fnv1a(seed + ":jiaobei:" + k)`; block A round if bit 11 of h is 1, block B round if bit 19 is 1. Different blocks = holy; both flat = laughing; both round = yin.
-- `slipOrder(cast)`: the drawn slip first, then the rest of the near-luck pool in order, then other slips of the gate by luck distance. Throw `k` (1-based) uses `order[(k-1) % length]`.
+- `slipOrder(cast)`: the drawn slip first, then the rest of the near-luck pool in order, then other slips of the gate by luck distance. Throw `k` (1-based) uses `order[k-1]`. If the gate has fewer than 3 slips, the nearest-luck slips of other gates fill the list so three throws never repeat a slip (a known shortcut).
 - `settleSlip(cast, n)`: replays throws 1..n and stops at the first holy throw or the third. It returns the cast with the final `poem`, a rebuilt `cipher` (so `NO` matches), `analysis.slip.redraws` and `jiaobei {n, throws[], accepted, done}`. `n` is clamped to the stop point.
 - Link `j=<n>`: opens on the slip stage with the same final slip. Without `j` the link opens on the reading as before.
 - Asking again redraws and throws in one action, so every state of the page has one slip and one count (`j`), and the link always matches what is on screen.

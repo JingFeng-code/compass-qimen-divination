@@ -14,7 +14,7 @@ export default function FacingCompare({ compare, chosen }) {
     <div>
       <h3 className="mb-1 text-base font-bold tracking-widest text-amber-200">{t('fc_title')}</h3>
       <p className="mb-3 text-sm leading-relaxed text-amber-100/80">{t('fc_line')}</p>
-      <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t('fc_aria')}>
+      <div className="mx-auto grid max-w-[21rem] grid-cols-3 gap-1.5" role="group" aria-label={t('fc_aria')}>
         {LAYOUT.map((dir, i) => {
           if (!dir) return <div key="c" className="board-center" aria-hidden="true"><span className="text-xl">◈</span></div>
           const r = byDir[dir]

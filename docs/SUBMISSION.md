@@ -30,7 +30,7 @@ It is 100% frontend. There is no backend and no built-in LLM.
 ## How I built it with Kiro
 The direction changed in the last days, from a dark look to a warm temple and fortune-teller room. The change started in the steering files and the spec (R11 visible analysis, R12 temple tone), then the engine, tests and UI followed. The project uses Kiro specs, steering files, hooks and tests. The `.kiro/` folder contains:
 
-- **Specs** (`.kiro/specs/compass-qimen-divination/`): `requirements.md` (R1-R10), `design.md` and `tasks.md`. Each round of changes started by updating the spec and ended by ticking tasks. Examples: R2 "big direction right, small direction suspicious", R5 "time must matter", R7 language.
+- **Specs** (`.kiro/specs/compass-qimen-divination/`): `requirements.md` (R1-R15), `design.md` and `tasks.md`. Each round of changes started by updating the spec and ended by ticking tasks. Examples: R2 "big direction right, small direction suspicious", R5 "time must matter", R7 language. The latest round added R13 (eight-facing comparison through the real engine), R14 (you and the matter palaces, void palaces, a simplified rule written in `design.md`) and R15 (jiaobei moon blocks, deterministic, at most 3 throws, share link carries the throw count). The test suite now has 30 tests, including the facing comparison, the palace rules, jiaobei determinism and the share round trip.
 - **Steering** (`.kiro/steering/`):
   - `product.md` (always on): the rules that must not break. The app never explains the slip itself. Every slip carries suspicion. No backend, no LLM.
   - `tech.md` (always on): the engine must be deterministic, no `Math.random`, time read through a timezone offset, all strings through `t('key')`.

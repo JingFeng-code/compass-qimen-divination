@@ -29,6 +29,11 @@ Live demo: [jingfeng-code.github.io/compass-qimen-divination](https://jingfeng-c
 6. It outputs a fallen gate, a nine-star and an eight-deity on that palace, a **trend** (1-9), a **suspicion** (1-9) and a grade (上上 to 待觀), and picks one slip from those under that gate whose own luck is close to the trend.
 7. The **Reading** panel shows every step with the real numbers: day stem-branch and hour branch, place bands, facing, question hash, gate rotation, star and deity, the trend and suspicion sums, and why this slip.
 
+### Eight facings, you and the matter, moon blocks
+- **Eight facings:** the reading re-runs the same cast (same time, place, question) through the real engine for N, NE, E, SE, S, SW, W, NW and shows gate, grade and trend for each. Tap one to preview it. Change the facing and the chart changes.
+- **You and the matter:** the 3x3 chart marks the palace of "you" (day stem) and of "the matter" (hour stem), and the void palaces (xun kong) of the hour. A row in the reading gives their five-element relation in plain words. It is display-only and does not change trend, suspicion or the cipher. The rules are simplified and written in `design.md`.
+- **Jiaobei:** after the slip falls, throw two moon blocks to ask if the slip is for you. One round and one flat is a holy throw and the slip is yours. Otherwise ask again for a new slip, up to 3 throws. Throws come from the cast hash and the throw number, so the same link gives the same sequence. The share link carries the throw count (`j`), and the PNG, prompt and cipher use the final slip.
+
 ### Big direction and a small doubt
 The overall trend follows the gate, the star and the slip. Like a real temple slip, each one also keeps a small doubt: a visitor whose intent is unclear, a promise not yet kept, a rescue worth a second look. Good slips are allowed to be good, and doubtful ones are allowed to be doubtful.
 
