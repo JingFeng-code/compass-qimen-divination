@@ -304,25 +304,28 @@ export default function App() {
                   <span className="text-amber-100/40"> ({cast.geo.lat.toFixed(2)}, {cast.geo.lon.toFixed(2)})</span>
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-sm text-amber-100/60">{t('gateLabel')}</span>
+                  <span className="text-sm text-amber-100/70">{t('gateLabel')}</span>
                   <span className={`door-tile font-brush rounded-lg px-4 py-1.5 text-3xl ${DOOR_FX[cast.door]}`}>
                     <span className="relative z-[1]">{cast.door}門</span>
                   </span>
-                  <span className="text-sm text-amber-200">
-                    {lang === 'en' ? `${gateName(cast.door, 'en')} · ` : ''}{quality(cast.door, lang)}
+                  <span className="text-base text-amber-100">
+                    {lang === 'en' ? `${gateName(cast.door, 'en')} · ` : ''}{t('gateNature')}: {quality(cast.door, lang)}
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-amber-100/80">{gateNote(cast.door, lang)}</p>
-                <p className="text-sm text-amber-200">
-                  {t('gradeLabel')}: <b className="font-brush text-xl text-amber-300">{cast.grade}</b>
-                  {lang === 'en' && <span className="text-amber-100/70"> · {gradeName(cast.grade, 'en')}</span>}
-                </p>
-                <div className="rounded-lg border border-amber-600/25 bg-black/20 p-4">
-                  <h3 className="mb-1 text-sm font-bold tracking-widest text-amber-200">{t('an_title')}</h3>
-                  <p className="mb-3 text-xs text-amber-100/45">{t('an_hint')}</p>
+                <p className="text-base leading-relaxed text-amber-100/90">{gateNote(cast.door, lang)}</p>
+                <div className="rounded-lg border border-amber-500/30 bg-black/20 p-3">
+                  <p className="text-base text-amber-100">
+                    {t('gradeLabel')}: <b className="font-brush text-2xl text-amber-300">{cast.grade}</b>
+                    {lang === 'en' && <span> · {gradeName(cast.grade, 'en')}</span>}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-amber-100/80">{t('gradeWhy')}</p>
+                </div>
+                <div className="rounded-lg border border-amber-600/30 bg-black/20 p-4">
+                  <h3 className="mb-1 text-base font-bold tracking-widest text-amber-200">{t('an_title')}</h3>
+                  <p className="mb-4 text-sm text-amber-100/70">{t('an_hint')}</p>
                   <Analysis cast={cast} stagger={4} />
                 </div>
-                <p className="text-xs text-amber-100/45">
+                <p className="text-sm text-amber-100/60">
                   {t('poemsAtGate', { n: POEMS.filter((p) => p.doorList.includes(cast.door)).length })}
                 </p>
                 <div className="flex gap-3 pt-1">

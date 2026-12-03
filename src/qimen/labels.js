@@ -6,7 +6,7 @@ export const DIR_EN_SHORT = { 北: 'N', 東北: 'NE', 東: 'E', 東南: 'SE', �
 export const GUA_EN = { 乾: 'Qian', 坎: 'Kan', 艮: 'Gen', 震: 'Zhen', 巽: 'Xun', 離: 'Li', 坤: 'Kun', 兌: 'Dui' }
 export const ZHI_EN = ['Zi', 'Chou', 'Yin', 'Mao', 'Chen', 'Si', 'Wu', 'Wei', 'Shen', 'You', 'Xu', 'Hai']
 
-export const QUALITY_EN = { 大吉: 'Very good', 吉: 'Good', 中平: 'Neutral', 小凶: 'Slightly bad', 凶: 'Bad', 大凶: 'Very bad' }
+export const QUALITY_EN = { 大吉: 'bright', 吉: 'favourable', 中平: 'balanced', 小凶: 'reserved', 凶: 'demanding', 大凶: 'closing' }
 
 export const DOOR_EN = {
   開: { name: 'Open Gate', short: 'Open', note: 'The doors stand open and many ventures can move, but wind blows in with the light.' },

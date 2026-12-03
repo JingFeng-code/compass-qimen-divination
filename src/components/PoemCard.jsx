@@ -17,7 +17,7 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
             <div>
               <h2 className="ink font-brush text-3xl font-bold tracking-[0.2em]">第{poem.id}籤 <span className="ink-seal text-xl">{cast.grade}</span></h2>
               <p className="ink-soft mt-1 text-sm">〔{poem.title}〕</p>
-              <p className="ink-soft mt-0.5 text-xs italic">{lang === 'en' ? `${t('slipNo', { n: poem.id })} · ` : ''}{poemTitleEn(poem.id)}</p>
+              <p className="ink-soft mt-0.5 text-sm italic">{lang === 'en' ? `${t('slipNo', { n: poem.id })} · ` : ''}{poemTitleEn(poem.id)}</p>
             </div>
             <div className="cinnabar-seal shrink-0" aria-hidden="true"><span>玉局</span><span>天機</span></div>
           </div>
@@ -29,12 +29,12 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
           </div>
 
           <div className="mt-4 space-y-3">
-            <p className="ink-soft text-sm leading-relaxed">{cipher.seal}</p>
-            <p className="ink-soft text-[11px] italic">{t('sealCaption')}</p>
-            <div className="ink-seal rounded border border-[#8c2b1e]/40 bg-[#8c2b1e]/10 px-3 py-2">
-              <p className="text-[10px] tracking-widest opacity-70">{t('cipherLabel')}</p>
-              <p className="font-mono text-xs break-all">{cipher.code}</p>
+            <p className="ink-soft text-base leading-7">{cipher.seal}</p>
+            <div className="ink-seal rounded border border-[#8c2b1e]/50 bg-[#8c2b1e]/10 px-3 py-2.5">
+              <p className="text-xs font-bold tracking-widest">{t('cipherLabel')}</p>
+              <p className="mt-1 font-mono text-sm leading-6 font-bold break-all">{cipher.code}</p>
             </div>
+            <p className="ink-soft text-sm leading-6 italic">{t('sealCaption')}</p>
           </div>
 
           <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
@@ -44,7 +44,7 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
             <span className="ink">{t('trend')} <b className="text-[#7a4a08]">{trend}/9</b></span>
             <span className="ink">{t('suspicion')} <b className="text-[#8c2b1e]">{suspicion}/9</b></span>
           </div>
-          <p className="mt-4 text-center text-xs ink-soft">{t('hiddenNote')}</p>
+          <p className="mt-4 text-center text-sm leading-6 ink-soft">{t('hiddenNote')}</p>
         </div>
       </div>
 

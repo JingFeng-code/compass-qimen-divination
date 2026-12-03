@@ -72,18 +72,18 @@ export default function Analysis({ cast, count = 99, stagger = 0 }) {
   const { lang, t } = useLang()
   const rows = buildRows(cast, t, lang).slice(0, count)
   return (
-    <ol className="space-y-2.5" aria-label={t('an_title')}>
+    <ol className="space-y-5" aria-label={t('an_title')}>
       {rows.map((r, i) => (
         <li
           key={r.key}
           className={`an-row ${i >= stagger || stagger >= 99 ? 'an-row-in' : ''}`}
           style={i >= stagger && stagger < 99 ? { animationDelay: `${(i - stagger) * 420}ms` } : undefined}
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <span className="text-xs tracking-[0.25em] text-amber-300/80">{r.title}</span>
-            <span className="font-mono text-sm text-amber-100 break-words">{r.value}</span>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <span className="text-[13px] font-bold tracking-[0.2em] text-amber-300">{r.title}</span>
+            <span className="font-mono text-base font-bold text-amber-50 break-words">{r.value}</span>
           </div>
-          <p className="mt-0.5 text-xs leading-relaxed text-amber-100/60">{r.why}</p>
+          <p className="mt-1.5 text-[15px] leading-7 text-amber-100/90">{r.why}</p>
         </li>
       ))}
     </ol>
