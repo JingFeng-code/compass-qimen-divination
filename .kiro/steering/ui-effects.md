@@ -12,6 +12,11 @@ fileMatchPattern: "src/**/*.{css,jsx}"
 - Analysis rows show real engine numbers only. Each row has a one-line "because" in plain words.
 - Reduced motion: no shaking, no sway, no staggered reveals; show the final state at once.
 
+## Reading panel extras
+- Facing ring: 3x3 compass layout, chosen facing outlined, best facing with a gold mark; readable at 390px.
+- You / matter marks and void palaces: small badges on the chart; void palaces are muted, not hidden.
+- Jiaobei: two crescent blocks toss and settle (about 1s). Reduced motion: no toss, result at once. Wording is warm; no omen language.
+
 ## Eight gates
 - Each of the eight gates has its own colour family and motion. Do not make two gates share an effect:
   - Open: emerald, expanding light ripple.

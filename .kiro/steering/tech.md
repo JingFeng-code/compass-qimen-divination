@@ -13,6 +13,8 @@ inclusion: always
 - Time is read through `tzOffsetMin`, never through the viewer's timezone, so a shared link opens to the same slip anywhere.
 - Trend and suspicion are layered from independent hash residues. They must stay within 1-9 and must not collapse to 9/9.
 - `castQimen` returns an `analysis` object that records every intermediate value (base gate, rotation parts, star, deity, trend and suspicion terms, slip pool). The UI renders from it. Never recompute or fake these in components.
+- Facing comparison calls `castQimen` once per facing (`compareFacings`); never a hand-made table. `analysis.you` carries the stems, palaces, relation and void palaces; components only read it.
+- Jiaobei lives in `src/qimen/jiaobei.js`: results come from `fnv1a(seed:jiaobei:k)`, never `Math.random`. The share link carries `j` (throw count). Tests cover determinism, the 3-throw cap and the share round trip.
 - The cipher is versioned (`QM2-` now). Changing the code layout means bumping the version, the decoding tables in `cipher.js` and the tests together.
 - Internal keys are Chinese (`開 休 生 傷 杜 景 死 驚`, `北 東北 ...`). Translate only at the display layer, through `src/qimen/labels.js`.
 

@@ -41,3 +41,12 @@
 - [x] `npm run test` passes
 - [x] `npm run build` passes
 - [x] Desktop and 390px screenshots checked for every stage, no horizontal overflow
+
+## v3.1 Facing comparison, you vs matter, jiaobei (R13-R15)
+- [x] Spec (R13-R15, design) and steering updated first
+- [ ] Engine: `compareFacings`, `analysis.you` (stems, palaces, element relation, void palaces); tests (R13, R14)
+- [ ] Jiaobei: deterministic throws, slip redraw within the gate pool, max 3, `settleSlip`; tests incl. share round trip (R15)
+- [ ] Share link carries `j`; cipher and exports use the final slip
+- [ ] UI: FacingCompare, you/matter marks and row, JiaobeiStep with animation and reduced-motion fallback; EN/ZH keys
+- [ ] README and SUBMISSION updated
+- [ ] Desktop and 390px screenshots, EN and ZH, reduced motion

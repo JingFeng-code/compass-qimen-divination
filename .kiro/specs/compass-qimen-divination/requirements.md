@@ -59,3 +59,25 @@
 
 ## R10. Disclaimer
 An entertainment-only notice is always visible: experimental, not a prediction, not medical, legal or investment advice. The README states that the chart is a simplified Qimen Dunjia.
+
+## R13. Eight-facing comparison
+13.1 After a cast, the reading panel shows all eight facings (N, NE, E, SE, S, SW, W, NW). Each one is the same cast run again through `castQimen` with the same time, place, timezone and question. Only the facing changes. For each facing it shows the fallen gate, the grade and the trend.
+13.2 The chosen facing and the best facing are highlighted. Best means the highest trend; a tie goes to the lower suspicion, then to the order N, NE, E, ...
+13.3 Tapping a facing previews its numbers. It never recasts the slip.
+13.4 One line tells the reader: change the facing and the chart changes.
+13.5 The eight results come from `compareFacings`, which calls `castQimen`. There is no lookup table of results. The chosen facing's result equals the main cast.
+
+## R14. You and the matter
+14.1 The 3x3 gate chart marks the palace of "you" (from the day stem) and the palace of "the matter" (from the hour stem). The simplified rule is in design.md.
+14.2 The palaces left empty by the hour's xun (xun kong, void palaces) are drawn in a muted style with a small "void" mark.
+14.3 The reading panel has one row "You and the matter": the two palaces and their five-element relation in plain words (same, you generate the matter, the matter generates you, you overcome the matter, the matter overcomes you).
+14.4 The relation is display-only. It does not change trend, suspicion, the slip or the cipher (QM2 stays). It is recorded in `analysis.you` so the UI never computes it.
+
+## R15. Jiaobei (moon blocks) step
+15.1 After the slip falls, a step asks the deity: is this slip for you? The user throws two moon blocks. Each block lands round side up or flat side up.
+15.2 One round, one flat is a holy throw (shengbei): the slip is accepted. Both flat is a laughing throw (xiaobei): the deity smiles, the question was not clear, ask again. Both round is a yin throw (yinbei): the deity says not this one.
+15.3 After a laughing or yin throw the user may ask again. Asking again draws a different slip of the same gate (from the same luck pool when it has one) and throws again. At most 3 throws. After the third, the last slip stays, whatever the result.
+15.4 Throw results come from the cast seed and the throw number (FNV-1a). No `Math.random`. The same link gives the same sequence.
+15.5 The throw shows a small animation. With `prefers-reduced-motion` it shows the result at once.
+15.6 The accepted (or last) slip is the one used by the PNG, the copied prompt and the share link. The cipher `NO` field equals that slip's number. The share link carries the number of throws (`j`) so it opens on the same final slip.
+15.7 The tone stays temple-like and warm. A refused slip is not a bad omen.
