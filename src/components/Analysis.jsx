@@ -70,8 +70,8 @@ export function buildRows(cast, t, lang) {
       value: t('an_slip_val', { n: a.slip.id, luck: a.slip.luck }),
       why: t('an_slip_why', {
         gate: cast.door, all: a.slip.gateIds.join(', '), trend: cast.trend, near: a.slip.nearIds.join(', '),
-        k: a.slip.nearIds.length, idx: a.slip.index + 1,
-      }),
+        id: a.slip.id,
+      }) + (a.slip.finalId && a.slip.finalId !== a.slip.id ? t('an_slip_redraw', { final: a.slip.finalId }) : ''),
     },
   ]
 }

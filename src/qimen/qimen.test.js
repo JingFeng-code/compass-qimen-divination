@@ -345,3 +345,13 @@ describe('R15 jiaobei', () => {
     expect(readHash('#t=1&la=1&lo=1&a=1&z=0&j=9').j).toBe(0)
   })
 })
+
+describe('why-this-slip wording', () => {
+  it('names the picked slip by its real number, not a pool index', () => {
+    for (const l of ['en', 'zh']) {
+      expect(STRINGS[l].an_slip_why).toContain('{id}')
+      expect(STRINGS[l].an_slip_why).not.toContain('{idx}')
+      expect(STRINGS[l].an_slip_redraw).toContain('{final}')
+    }
+  })
+})
