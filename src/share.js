@@ -41,10 +41,35 @@ function wrap(ctx, text, maxW) {
   return lines
 }
 
+// 黃符：黃紙、朱砂框、頂端三爻、直書符字。僅為裝飾，非真符。
+function drawTalisman(ctx, cx, top, w, h, chars, tilt, font) {
+  ctx.save()
+  ctx.translate(cx, top); ctx.rotate(tilt)
+  ctx.shadowColor = 'rgba(40,22,4,0.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4
+  const g = ctx.createLinearGradient(-w / 2, 0, w / 2, h)
+  g.addColorStop(0, '#f1cf55'); g.addColorStop(1, '#d9aa2c')
+  ctx.fillStyle = g; ctx.fillRect(-w / 2, 0, w, h)
+  ctx.shadowColor = 'transparent'
+  ctx.strokeStyle = '#b3261e'; ctx.lineWidth = 3; ctx.strokeRect(-w / 2 + 5, 5, w - 10, h - 10)
+  // 頂端三爻（乾）
+  ctx.fillStyle = '#b3261e'
+  for (let i = 0; i < 3; i++) ctx.fillRect(-w / 2 + 14, 16 + i * 9, w - 28, 4)
+  // 直書符字
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#b3261e'
+  const size = Math.min(w - 26, (h - 70) / chars.length)
+  ctx.font = `${size}px ${font}`
+  chars.forEach((ch, i) => ctx.fillText(ch, 0, 62 + size * (i + 0.5)))
+  // 流蘇
+  ctx.strokeStyle = '#b3261e'; ctx.lineWidth = 2
+  for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(i * 10, h); ctx.lineTo(i * 10, h + 16); ctx.stroke() }
+  ctx.restore()
+  ctx.textBaseline = 'alphabetic'
+}
+
 export async function slipToBlob(cast, lang) {
   try {
     // load with the real text so the unicode-range slices for these characters are fetched
-    const sample = '籤詩' + cast.poem.title + cast.poem.verse.join('') + cast.cipher.seal + cast.grade
+    const sample = '籤詩敕令鎮雷急如律' + cast.poem.title + cast.poem.verse.join('') + cast.cipher.seal + cast.grade
     await Promise.all([
       document.fonts.load('34px "Noto Serif TC"', sample),
       document.fonts.load('bold 26px "Noto Serif TC"', sample),
@@ -109,6 +134,10 @@ export async function slipToBlob(cast, lang) {
   ctx.fillText('玉局', 0, -4); ctx.fillText('天機', 0, 28)
   ctx.restore()
 
+  // 兩側黃符（裝飾）
+  drawTalisman(ctx, 138, 262, 76, 300, ['敕', '令'], -0.04, BRUSH)
+  drawTalisman(ctx, W - 138, 262, 76, 300, ['鎮', '雷', '令'], 0.04, BRUSH)
+
   // 詩句
   ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = `36px ${SERIF}`
   p.verse.forEach((line, i) => ctx.fillText(line, W / 2, 330 + i * 78))
@@ -143,6 +172,13 @@ export async function slipToBlob(cast, lang) {
   const tLabel = lang === 'en' ? 'Trend' : '大勢'
   const sLabel = lang === 'en' ? 'Suspicion' : '猜忌'
   ctx.fillText(`${gate}   ·   ${tLabel} ${cast.trend}/9   ·   ${sLabel} ${cast.suspicion}/9`, W / 2, 800 + boxH + 52)
+
+  // 敕令印（右側符下，避開狀態列與頁尾）
+  ctx.save(); ctx.translate(W - 138, 624); ctx.rotate(-0.08); ctx.scale(0.8, 0.8)
+  ctx.strokeStyle = 'rgba(150,34,24,0.85)'; ctx.lineWidth = 4; ctx.strokeRect(-34, -34, 68, 68)
+  ctx.fillStyle = 'rgba(158,41,27,0.9)'; ctx.textAlign = 'center'; ctx.font = `bold 26px ${SERIF}`
+  ctx.fillText('敕', 0, -6); ctx.fillText('令', 0, 24)
+  ctx.restore()
 
   // 頁尾
   ctx.fillStyle = soft; ctx.font = `15px ${SERIF}`
