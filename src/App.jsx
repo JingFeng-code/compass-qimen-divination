@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { castQimen, dayGanzhi, shichenIndex } from './qimen/engine.js'
 import { makeCipher, makeAiPrompt } from './qimen/cipher.js'
 import { DOOR_FX, POEMS, FACINGS, ZHI, SHICHEN_NAMES } from './qimen/data.js'
-import { ZHI_EN, dirName, gateName, gateNote, quality } from './qimen/labels.js'
+import { ZHI_EN, dirName, gateName, gateNote, quality, gradeName } from './qimen/labels.js'
 import { buildLink, readHash, slipToBlob, downloadBlob } from './share.js'
 import { useLang } from './i18n.jsx'
 import PoemCard from './components/PoemCard.jsx'
@@ -10,6 +10,8 @@ import CompassDial from './components/CompassDial.jsx'
 import Board, { RING_ORDER, DOOR_BY_DIR } from './components/Board.jsx'
 import Gauge from './components/Gauge.jsx'
 import Steps from './components/Steps.jsx'
+import Analysis from './components/Analysis.jsx'
+import SlipTube from './components/SlipTube.jsx'
 
 const facingFromAngle = (a) => FACINGS[Math.round((((a % 360) + 360) % 360) / 45) % 8]
 
@@ -35,7 +37,7 @@ function LangToggle() {
   const { lang, setLang, t } = useLang()
   const base = 'px-3 py-1 text-xs font-bold tracking-wider transition-colors'
   return (
-    <div className="absolute right-4 top-4 flex overflow-hidden rounded-full border border-amber-600/50 bg-[#1b150d]/80" role="group" aria-label={t('toggleAria')}>
+    <div className="absolute right-4 top-4 flex overflow-hidden rounded-full border border-amber-600/50 bg-[#2a0f09]/85" role="group" aria-label={t('toggleAria')}>
       <button onClick={() => setLang('en')} aria-pressed={lang === 'en'} className={`${base} ${lang === 'en' ? 'bg-amber-600 text-[#14100c]' : 'text-amber-200/70 hover:text-amber-100'}`}>EN</button>
       <button onClick={() => setLang('zh')} aria-pressed={lang === 'zh'} className={`${base} ${lang === 'zh' ? 'bg-amber-600 text-[#14100c]' : 'text-amber-200/70 hover:text-amber-100'}`}>中</button>
     </div>
@@ -63,10 +65,14 @@ export default function App() {
   const [linkCopied, setLinkCopied] = useState(false)
   const [saving, setSaving] = useState(false)
   const [facingSource, setFacingSource] = useState('manual')
+  const [pending, setPending] = useState(null) // 搖籤過場中的盤（逐項揭示輸入）
+  const [revealN, setRevealN] = useState(0)
   const castRef = useRef(cast)
   const timerRef = useRef(null)
+  const revealTimerRef = useRef(null)
+  const skipRef = useRef(null)
 
-  useEffect(() => () => clearTimeout(timerRef.current), [])
+  useEffect(() => () => { clearTimeout(timerRef.current); clearInterval(revealTimerRef.current) }, [])
 
   const facing = facingFromAngle(angle)
   const dg = dayGanzhi(now)
@@ -115,13 +121,21 @@ export default function App() {
     const full = buildCast({ ts: Math.floor(Date.now() / 1000), lat, lon, angle, question, tz: new Date().getTimezoneOffset() })
     castRef.current = full
     const reveal = () => {
-      setScanDoor(null); setCast(full); setStage('plate')
+      clearTimeout(timerRef.current); clearInterval(revealTimerRef.current)
+      skipRef.current = null
+      setScanDoor(null); setPending(null); setCast(full); setStage('plate')
       try { history.replaceState(null, '', linkFor(full)) } catch { /* ignore */ }
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { reveal(); return }
 
+    skipRef.current = reveal
     setCast(null)
+    setPending(full)
+    setRevealN(0)
+    clearInterval(revealTimerRef.current)
+    let n = 0
+    revealTimerRef.current = setInterval(() => { n += 1; setRevealN(n); if (n >= 4) clearInterval(revealTimerRef.current) }, 650)
     setStage('casting')
     const target = RING_ORDER.indexOf(full.door)
     const total = 16 + target + 1 // 繞兩圈再走到落門，最後一步恰為落門
@@ -137,6 +151,8 @@ export default function App() {
 
   function reset() {
     clearTimeout(timerRef.current)
+    clearInterval(revealTimerRef.current)
+    setPending(null)
     setCast(null)
     setScanDoor(null)
     castRef.current = null
@@ -195,6 +211,8 @@ export default function App() {
     <div className="min-h-screen text-[#e8dcc0]">
       <header className="relative px-6 pb-2 pt-14 text-center sm:pt-8">
         <LangToggle />
+        <span className="lantern lantern-l" aria-hidden="true" />
+        <span className="lantern lantern-r" aria-hidden="true" />
         <p className="text-xs tracking-[0.5em] text-amber-300/60">{t('tag')}</p>
         <h1 className="font-brush mt-1 text-3xl tracking-[0.12em] text-amber-200 sm:text-5xl sm:tracking-[0.25em]" style={{ textShadow: '0 2px 14px rgba(224,184,88,.35)' }}>
           方位經緯奇門占卜
@@ -265,9 +283,14 @@ export default function App() {
             )}
 
             {stage === 'casting' && (
-              <section className="panel p-8 text-center">
-                <p className="font-brush text-3xl tracking-widest text-amber-200">{t('casting')}</p>
-                <p className="mt-3 text-sm text-amber-100/60">{t('castingSub')}</p>
+              <section className="panel p-6 sm:p-8" aria-live="polite">
+                <SlipTube shaking />
+                <p className="font-brush mt-2 text-center text-3xl tracking-widest text-amber-200">{t('casting')}</p>
+                <p className="mb-5 mt-2 text-center text-sm text-amber-100/60">{t('castingSub')}</p>
+                {pending && <Analysis cast={pending} count={revealN} stagger={99} />}
+                <div className="mt-5 text-center">
+                  <button onClick={() => skipRef.current && skipRef.current()} className="btn-ghost px-4 py-1.5 text-sm">{t('skip')}</button>
+                </div>
               </section>
             )}
 
@@ -290,6 +313,15 @@ export default function App() {
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed text-amber-100/80">{gateNote(cast.door, lang)}</p>
+                <p className="text-sm text-amber-200">
+                  {t('gradeLabel')}: <b className="font-brush text-xl text-amber-300">{cast.grade}</b>
+                  {lang === 'en' && <span className="text-amber-100/70"> · {gradeName(cast.grade, 'en')}</span>}
+                </p>
+                <div className="rounded-lg border border-amber-600/25 bg-black/20 p-4">
+                  <h3 className="mb-1 text-sm font-bold tracking-widest text-amber-200">{t('an_title')}</h3>
+                  <p className="mb-3 text-xs text-amber-100/45">{t('an_hint')}</p>
+                  <Analysis cast={cast} stagger={4} />
+                </div>
                 <p className="text-xs text-amber-100/45">
                   {t('poemsAtGate', { n: POEMS.filter((p) => p.doorList.includes(cast.door)).length })}
                 </p>

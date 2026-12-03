@@ -10,11 +10,12 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
   const gateText = lang === 'en' ? `${gateShort(door, 'en')} ${door}` : gateName(door, 'zh')
   return (
     <section className="animate-fade-in space-y-5">
-      <div className="paper-slip mx-auto max-w-xl">
+      <p className="text-center text-xs tracking-widest text-amber-200/70">{t('slipFalls')}</p>
+      <div className="paper-slip slip-drop mx-auto max-w-xl">
         <div className="slip-frame p-7 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="ink font-brush text-3xl font-bold tracking-[0.2em]">第{poem.id}籤</h2>
+              <h2 className="ink font-brush text-3xl font-bold tracking-[0.2em]">第{poem.id}籤 <span className="ink-seal text-xl">{cast.grade}</span></h2>
               <p className="ink-soft mt-1 text-sm">〔{poem.title}〕</p>
               <p className="ink-soft mt-0.5 text-xs italic">{lang === 'en' ? `${t('slipNo', { n: poem.id })} · ` : ''}{poemTitleEn(poem.id)}</p>
             </div>

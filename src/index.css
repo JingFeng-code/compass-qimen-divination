@@ -6,7 +6,10 @@
 
 body {
   margin: 0;
-  background: radial-gradient(ellipse 90% 60% at 50% 0%, #2a1e11 0%, #17110a 55%, #100c07 100%) fixed;
+  /* 廟內：焚香暖光自上而下，朱漆深褐 */
+  background:
+    radial-gradient(ellipse 60% 28% at 50% 0%, rgba(255, 176, 80, 0.20) 0%, transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 0%, #4d1d12 0%, #2e100a 55%, #1d0a06 100%) fixed;
   color: #e8dcc0;
   font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   min-height: 100vh;
@@ -24,7 +27,7 @@ body::before {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.2'%3E%3Ccircle cx='400' cy='400' r='380'/%3E%3Ccircle cx='400' cy='400' r='330' stroke-dasharray='2 8'/%3E%3Ccircle cx='400' cy='400' r='250'/%3E%3Ccircle cx='400' cy='400' r='170' stroke-dasharray='6 6'/%3E%3Cpath d='M400 20V780M20 400H780M131 131L669 669M669 131L131 669'/%3E%3C/g%3E%3Cg fill='%23c9a24a' font-size='38' text-anchor='middle' font-family='serif'%3E%3Ctext x='400' y='122'%3E%E2%98%B0%3C/text%3E%3Ctext x='605' y='207'%3E%E2%98%B1%3C/text%3E%3Ctext x='690' y='412'%3E%E2%98%B2%3C/text%3E%3Ctext x='605' y='617'%3E%E2%98%B3%3C/text%3E%3Ctext x='400' y='702'%3E%E2%98%B4%3C/text%3E%3Ctext x='195' y='617'%3E%E2%98%B5%3C/text%3E%3Ctext x='110' y='412'%3E%E2%98%B6%3C/text%3E%3Ctext x='195' y='207'%3E%E2%98%B7%3C/text%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 0.08;
+  opacity: 0.07;
   pointer-events: none;
   z-index: 0;
   animation: bg-spin 420s linear infinite;
@@ -133,8 +136,8 @@ body::before {
   transition: box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease, color 0.4s ease, border-width 0.2s ease;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(120, 90, 40, 0.25);
-  background: #1a150e;
+  border: 1px solid rgba(160, 110, 50, 0.3);
+  background: #2c120b;
   color: rgba(232, 220, 192, 0.38);
   box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.5);
 }
@@ -409,10 +412,13 @@ body::before {
    ============================================================ */
 .panel {
   position: relative;
-  background: linear-gradient(180deg, rgba(44, 33, 20, 0.92), rgba(26, 20, 12, 0.95));
-  border: 1px solid rgba(201, 162, 74, 0.32);
+  /* 朱漆木板：細木紋 + 暖紅褐漸層 */
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, rgba(86, 34, 20, 0.94), rgba(52, 19, 11, 0.96));
+  border: 1px solid rgba(224, 178, 84, 0.45);
   border-radius: 10px;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), inset 0 0 0 3px rgba(18, 13, 8, 0.9), inset 0 0 0 4px rgba(201, 162, 74, 0.13);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 0 0 3px rgba(32, 10, 5, 0.9), inset 0 0 0 4px rgba(224, 178, 84, 0.2);
 }
 .panel::before, .panel::after {
   content: "";
@@ -441,7 +447,7 @@ body::before {
 }
 
 .field {
-  background: #19130b;
+  background: #2a0f09;
   border: 1px solid rgba(201, 162, 74, 0.35);
   border-radius: 6px;
   color: #efe3c4;
@@ -487,12 +493,12 @@ body::before {
 
 .btn-ghost {
   color: #d9c48f;
-  background: rgba(30, 22, 12, 0.6);
-  border: 1px solid rgba(201, 162, 74, 0.4);
+  background: rgba(52, 18, 10, 0.6);
+  border: 1px solid rgba(224, 178, 84, 0.45);
   border-radius: 8px;
   transition: border-color 0.2s, background 0.2s;
 }
-.btn-ghost:hover { border-color: #e0b858; background: rgba(60, 44, 20, 0.7); }
+.btn-ghost:hover { border-color: #e0b858; background: rgba(96, 36, 18, 0.7); }
 
 /* 九宮盤 */
 .palace {
@@ -553,6 +559,78 @@ body::before {
   to { opacity: 1; transform: scaleY(1); }
 }
 
+/* ============================================================
+   v3.0 廟宇：燈籠、籤筒、推演列、落籤
+   ============================================================ */
+header { position: relative; }
+.lantern {
+  position: absolute;
+  top: 0;
+  width: 2.3rem;
+  height: 2.9rem;
+  transform-origin: 50% 0;
+  animation: lantern-sway 5.5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.lantern-l { left: 0.6rem; }
+.lantern-r { right: 0.6rem; top: 2.8rem; animation-delay: -2.7s; }
+.lantern::before { /* 吊繩與上蓋 */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1.2rem;
+  width: 1px;
+  height: 1.2rem;
+  background: rgba(224, 178, 84, 0.7);
+}
+.lantern::after { /* 燈身：朱紅、金箍、暖光 */
+  content: "";
+  position: absolute;
+  inset: 0.25rem 0 0.25rem;
+  border-radius: 48%;
+  background:
+    linear-gradient(180deg, #d9a441 0 0.2rem, transparent 0.2rem calc(100% - 0.2rem), #d9a441 calc(100% - 0.2rem)),
+    radial-gradient(ellipse 70% 80% at 50% 45%, #ff8a4a 0%, #d8402c 55%, #8e1e12 100%);
+  box-shadow: 0 0 22px rgba(255, 140, 60, 0.55), inset 0 0 8px rgba(80, 8, 2, 0.5);
+}
+@keyframes lantern-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+@media (min-width: 640px) {
+  .lantern { width: 3rem; height: 3.8rem; }
+  .lantern-l { left: 8%; }
+  .lantern-r { right: 8%; top: 0; }
+}
+
+.tube-shake { animation: tube-shake 0.42s ease-in-out infinite; transform-origin: 50% 92%; }
+@keyframes tube-shake {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-3px); }
+}
+.tube-shake .tube-stick { animation: stick-jig 0.5s ease-in-out infinite alternate; }
+@keyframes stick-jig {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-5px); }
+}
+
+.an-row {
+  border-left: 2px solid rgba(224, 178, 84, 0.45);
+  padding: 0.15rem 0 0.15rem 0.75rem;
+}
+.an-row-in { animation: an-in 0.45s ease-out both; }
+@keyframes an-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.slip-drop { animation: slip-drop 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes slip-drop {
+  from { opacity: 0; transform: translateY(-36px) rotate(-2deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body::before, .taiji-slow, .taiji-fast, .gauge-cell { animation: none !important; }
+  body::before, .taiji-slow, .taiji-fast, .gauge-cell,
+  .lantern, .tube-shake, .tube-shake .tube-stick, .an-row-in, .slip-drop { animation: none !important; }
 }

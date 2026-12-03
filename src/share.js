@@ -88,6 +88,10 @@ export async function slipToBlob(cast, lang) {
   ctx.fillStyle = ink; ctx.textAlign = 'left'
   ctx.font = `bold 46px ${BRUSH}`
   ctx.fillText(`第${p.id}籤`, 84, 132)
+  const numW = ctx.measureText(`第${p.id}籤`).width
+  ctx.fillStyle = red; ctx.font = `30px ${BRUSH}`
+  ctx.fillText(cast.grade, 84 + numW + 18, 132)
+  ctx.fillStyle = ink
   ctx.fillStyle = soft; ctx.font = `22px ${SERIF}`
   ctx.fillText(`〔${p.title}〕`, 86, 172)
   ctx.font = `italic 19px ${SERIF}`

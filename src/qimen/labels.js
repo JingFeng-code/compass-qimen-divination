@@ -12,10 +12,10 @@ export const DOOR_EN = {
   開: { name: 'Open Gate', short: 'Open', note: 'The doors stand open and many ventures can move, but wind blows in with the light.' },
   休: { name: 'Rest Gate', short: 'Rest', note: 'Rest and recover. Favor patience and stillness; linger too long and you sink.' },
   生: { name: 'Life Gate', short: 'Life', note: 'Vitality rises and what you seek comes easily. Guard against losing it afterward.' },
-  傷: { name: 'Harm Gate', short: 'Harm', note: 'Blades are out. Pressing forward draws blood; stepping back keeps you whole.' },
+  傷: { name: 'Harm Gate', short: 'Harm', note: 'Not a time to push. Pressing forward costs something; stepping back keeps you whole.' },
   杜: { name: 'Block Gate', short: 'Block', note: 'Shut and sealed. Hold the line instead of attacking; secret matters succeed here.' },
   景: { name: 'Scenery Gate', short: 'Scenery', note: 'Fair to look at: name and documents shine, but hollow fire can burn the one who tends it.' },
-  死: { name: 'Death Gate', short: 'Death', note: 'An old chapter must close. A lost horse may turn out not to be a loss.' },
+  死: { name: 'Death Gate', short: 'Death', note: 'An old chapter closes so a new one can open. A lost horse may turn out not to be a loss.' },
   驚: { name: 'Fright Gate', short: 'Fright', note: 'Alarm and disturbance, with gossip close behind. Speak and listen with care.' },
 }
 
@@ -26,3 +26,17 @@ export const quality = (door, lang) => (lang === 'en' ? QUALITY_EN[DOOR_INFO[doo
 export const dirName = (dir, lang) => (lang === 'en' ? DIR_EN[dir] : dir)
 export const dirShort = (dir, lang) => (lang === 'en' ? DIR_EN_SHORT[dir] : dir)
 export const poemTitleEn = (id) => POEM_TITLE_EN[id]
+
+// 九星、八神、籤等的英文註解（中文名稱保留）
+export const STAR_EN = {
+  蓬: 'Peng, heavy and slow', 任: 'Ren, steady and supportive', 沖: 'Chong, quick and impulsive', 輔: 'Fu, helpful and scholarly',
+  英: 'Ying, bright and showy', 芮: 'Rui, worry and small snags', 柱: 'Zhu, firm words', 心: 'Xin, wise and healing', 禽: 'Qin, centred and balancing',
+}
+export const DEITY_EN = {
+  符: 'Zhifu, the guardian', 蛇: 'Tengshe, twisting and confusing', 陰: 'Taiyin, quiet help', 合: 'Liuhe, harmony',
+  虎: 'Baihu, pressure', 玄: 'Xuanwu, hidden motives', 地: 'Jiudi, steady ground', 天: 'Jiutian, high aims',
+}
+export const GRADE_EN = { 上上: 'Great fortune', 上吉: 'Good fortune', 中吉: 'Fair fortune', 中平: 'Modest', 待觀: 'Doubtful, wait and watch' }
+export const starGloss = (star, lang) => (lang === 'en' ? STAR_EN[star.code] : `天${star.code}`)
+export const deityGloss = (deity, lang) => (lang === 'en' ? DEITY_EN[deity.code] : deity.name)
+export const gradeName = (grade, lang) => (lang === 'en' ? GRADE_EN[grade] : grade)
