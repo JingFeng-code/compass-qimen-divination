@@ -9,7 +9,7 @@ Compass Qimen Divination · 方位經緯奇門占卜
 A midnight-temple fortune-slip draw. Shake the tube, watch the chart being read from your time, place and facing, then take home a cipher slip that any AI can read.
 
 ## Category
-Suggested: **Costume Contest** (the interface is the product: a lacquered temple room with lanterns, a slip tube, aged paper, a brass compass and eight gate effects). The haunting layer is a temple at night, and each spooky element carries meaning: ghost fire marks the Death and Fright Gates, void palaces glow with a faint spirit light, and the doubt gauge turns ghost-blue when doubt is 7 or more. Layered incense smoke, ground mist, floating spirit lights and teal ghost-fire lanterns set the mood, and yellow Taoist talismans hang at the top of the page. The talismans are decorative design elements inspired by Taiwanese temple culture, not working charms. It is eerie but not gory, with no sound. Confirm the category name on the 2026 rules page before you pick.
+Suggested: **Costume Contest** (the interface is the product: a lacquered temple room with lanterns, a slip tube, aged paper, a brass compass and eight gate effects). The haunting layer is a temple at night, and each spooky element carries meaning: every gate has its own talisman and effect (blue ghost fire on the Death Gate), void palaces carry a pale 空 tag and a faint spirit light, and the doubt gauge turns ghost-blue when doubt is 7 or more. Layered incense smoke, ground mist, floating spirit lights and teal ghost-fire lanterns set the mood, and yellow Taoist talismans hang at the top of the page. The talismans are decorative design elements inspired by Taiwanese temple culture, not working charms. It is eerie but not gory, with no sound. Confirm the category name on the 2026 rules page before you pick.
 
 ## Project dates
 Started on 2026-12-02, inside the Submission Period. The git history in the repository shows every step.
@@ -61,7 +61,7 @@ The direction changed in the last days, from a dark look to a warm temple and fo
 - Deterministic and shareable by link, with tests.
 - A visible, honest analysis: the screen shows the real engine terms, and tests check that the terms add up.
 - Turning the facing visibly changes the chart, which answers "is this just a random draw?".
-- Eight distinct gate effects, with reduced-motion fallbacks and a clean 390px mobile layout.
+- Every gate has its own talisman and effect, with reduced-motion fallbacks and a clean 390px mobile layout.
 
 ## What I learned
 Putting the rules in steering files (never explain the slip, every slip carries doubt) kept later changes from drifting from the idea. Hooks caught small mistakes, such as hard-coded strings, early. Small rounds worked best: check the result, then adjust the visual details.

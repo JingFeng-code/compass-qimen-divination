@@ -58,10 +58,10 @@ The copy button gives: decoding table + slip story and verse + seal + code + you
 ## Features
 
 - 24 slips, every one of the eight gates has at least 2 different stories
-- Eight Gates chart (3x3) with a distinct colour and motion for each gate
+- Eight Gates chart (3x3): every gate has its own talisman and effect (gold rays for Open, water rings for Rest, rising leaves for Life, a red crack for Harm, iron chains for Block, flame and sparks for Scenery, a violet lightning flash for Fright, blue ghost fire for Death)
 - Interactive compass (click, drag, slider, phone compass)
 - Night-temple atmosphere: three layers of incense smoke, low ground mist, a teal edge vignette, floating spirit lights (hitodama), teal ghost-fire lanterns with a halo (two more at the sides on desktop), ghost fire on the Death and Fright Gates, spirit lights on void palaces, and a ghost-blue glow on the doubt gauge when doubt is 7 or more. Visual only, no sound, no gore
-- Talismans (fu): yellow paper strips with cinnabar glyphs (such as 敕令, 鎮, 雷, 急急如律令) sway at the header, a sealing stamp marks void palaces, a torn strip burns blue on the lit Death and Fright Gates, the slip carries a red 敕令 seal, and a bagua ring sits behind the jiaobei. **The talismans are decorative design elements inspired by Taiwanese temple culture. They are not working charms and have no effect on the reading.**
+- Talismans (fu): yellow paper strips with cinnabar glyphs (such as 敕令, 鎮, 雷, 急急如律令) sway at the header, each lit gate carries its own coloured talisman, a pale grey-blue dusty 空 tag marks void palaces, the Death Gate's torn strip burns blue, the slip carries a red 敕令 seal, and a bagua ring sits behind the jiaobei. **The talismans are decorative design elements inspired by Taiwanese temple culture. They are not working charms and have no effect on the reading.**
 - Temple look: lacquer and gold, lanterns, a bamboo slip tube that shakes while your inputs are read out
 - Visible reading of the chart, nine-segment gauges, aged-paper slip card
 - English / Chinese toggle (top right). Verses stay Chinese. Each slip has an English title

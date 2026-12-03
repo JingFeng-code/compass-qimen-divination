@@ -62,3 +62,5 @@
 - [x] Stronger smoke, mist, vignette, spirit lights, bigger ghost-fire lanterns
 - [x] Talismans: header strips, void stamp, torn strip on Death and Fright, slip seal, jiaobei bagua ring
 - [x] Perf at 4x throttle, 390px check, screenshots EN and ZH, docs
+## v5 Gate talismans (R16.14, R16.15)
+- [x] Spec and steering first; per-gate talisman themes and .gx effects; void marker is a pale grey-blue 空 tag; Death boosted to stay the strongest
