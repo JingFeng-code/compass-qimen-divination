@@ -69,7 +69,7 @@ An entertainment-only notice is always visible: experimental, not a prediction, 
 
 ## R14. You and the matter
 14.1 The 3x3 gate chart marks the palace of "you" (from the day stem) and the palace of "the matter" (from the hour stem). The simplified rule is in design.md.
-14.2 The palaces left empty by the hour's xun (xun kong, void palaces) are drawn in a muted style with a small "void" mark.
+14.2 The palaces left empty by the hour's xun (xun kong, void palaces) read as "this palace is empty this hour", separate from the gate's identity: the whole tile is dimmed and desaturated like grey ash, while the gate glyph and label stay readable (label contrast at least 4.5:1). The 空 tag is small (about 60% of the old size), tilted, in the tile's top-right corner, and never covers the gate glyph or the bottom label. The "Void" badge stays top-left under the You and Matter badges. If the lit gate is also void, the tile stays lit and themed (talisman and effect stay) under a lighter veil, and the tag moves to the bottom-right corner above the label baseline. The chart caption explains it: "Void = empty palace this hour (xun kong)" / "空 = 此時辰空亡之宮". Void palaces change only with the xun (every several hours), so the same tile may stay void for a whole session; this is correct.
 14.3 The reading panel has one row "You and the matter": the two palaces and their five-element relation in plain words (same, you generate the matter, the matter generates you, you overcome the matter, the matter overcomes you).
 14.4 The relation is display-only. It does not change trend, suspicion, the slip or the cipher (QM2 stays). It is recorded in `analysis.you` so the UI never computes it.
 

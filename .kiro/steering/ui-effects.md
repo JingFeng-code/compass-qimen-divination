@@ -42,6 +42,7 @@ fileMatchPattern: "src/**/*.{css,jsx}"
   - Open: gold 開 talisman, golden rays from the top edge. Rest: deep-blue 水, water rings and drifting drops. Life: green 生, leaf motes rising. Harm: red 傷 with a tear, red crack flash and embers. Block: iron-grey 杜 with a bar, chain lines and a dull stone glow (never red). Scenery: orange 火, flame and sparks. Fright: violet-white 雷, lightning edge flash, at most 2 flashes per second. Death: 鎮, blue ghost fire.
 - Never cover the gate glyph or label; pointer-events none; transform and opacity only; reduced motion = static talisman and colour.
 - The void-palace marker is a pale grey-blue dusty strip with 空. It must not look like a gate talisman or the red seal.
+- Void tile (R14.2): the whole tile is dimmed and desaturated (ash veil), glyph and label stay readable (>= 4.5:1). The 空 tag is small, tilted, top-right, never over the glyph or label. If the void tile is also the lit gate, keep its talisman and effect, use a lighter veil, and move the tag to the bottom-right above the label baseline. Static: no animation on the tile or tag beyond the existing faint spirit light (opacity only).
 
 ## Haunting must be obvious (R16.8 to 16.13)
 - A stranger should say "haunted temple at night" within 3 seconds, in a screenshot and on video. Subtle is a failure. Still no gore, no jump scares, no sound.
