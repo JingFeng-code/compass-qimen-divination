@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
-import { castQimen, dayGanzhi, shichenIndex } from './qimen/engine.js'
+import { useMemo } from 'react'
+import { castQimen, compareFacings, dayGanzhi, shichenIndex } from './qimen/engine.js'
+import { settleSlip } from './qimen/jiaobei.js'
 import { makeCipher, makeAiPrompt } from './qimen/cipher.js'
 import { DOOR_FX, POEMS, FACINGS, ZHI, SHICHEN_NAMES } from './qimen/data.js'
 import { ZHI_EN, dirName, gateName, gateNote, quality, gradeName } from './qimen/labels.js'
@@ -11,13 +13,16 @@ import Board, { RING_ORDER, DOOR_BY_DIR } from './components/Board.jsx'
 import Gauge from './components/Gauge.jsx'
 import Steps from './components/Steps.jsx'
 import Analysis from './components/Analysis.jsx'
+import FacingCompare from './components/FacingCompare.jsx'
+import JiaobeiStep from './components/JiaobeiStep.jsx'
 import SlipTube from './components/SlipTube.jsx'
 
 const facingFromAngle = (a) => FACINGS[Math.round((((a % 360) + 360) % 360) / 45) % 8]
 
 function buildCast({ ts, lat, lon, angle, question, tz }) {
-  const c = castQimen({ date: new Date(ts * 1000), lat, lon, facing: facingFromAngle(angle), question, tzOffsetMin: tz })
-  return { ...c, cipher: makeCipher(c), angle }
+  const date = new Date(ts * 1000)
+  const c = castQimen({ date, lat, lon, facing: facingFromAngle(angle), question, tzOffsetMin: tz })
+  return { ...c, cipher: makeCipher(c), angle, compare: compareFacings({ date, lat, lon, question, tzOffsetMin: tz }) }
 }
 
 function Card({ n, title, hint, children }) {
@@ -59,7 +64,8 @@ export default function App() {
   const [angle, setAngle] = useState(boot ? boot.angle : 180)
   const [question, setQuestion] = useState(boot ? boot.question : '')
   const [cast, setCast] = useState(() => (boot ? buildCast(boot) : null))
-  const [stage, setStage] = useState(boot ? 'plate' : 'setup') // setup | casting | plate | poem
+  const [jb, setJb] = useState(boot ? boot.j : 0) // 擲筊次數（顯示時由 settleSlip 截到停止點）
+  const [stage, setStage] = useState(boot ? (boot.j ? 'poem' : 'plate') : 'setup') // setup | casting | plate | poem
   const [scanDoor, setScanDoor] = useState(null)
   const [copied, setCopied] = useState(false)
   const [linkCopied, setLinkCopied] = useState(false)
@@ -73,6 +79,10 @@ export default function App() {
   const skipRef = useRef(null)
 
   useEffect(() => () => { clearTimeout(timerRef.current); clearInterval(revealTimerRef.current) }, [])
+
+  // 目前顯示的籤：依擲筊次數換籤；匯出、複製、連結一律用這個盤
+  const view = useMemo(() => (cast ? settleSlip(cast, jb) : null), [cast, jb])
+  castRef.current = view
 
   const facing = facingFromAngle(angle)
   const dg = dayGanzhi(now)
@@ -113,13 +123,21 @@ export default function App() {
   }
 
   function linkFor(c) {
-    return buildLink({ ts: c.time.timestamp, lat: c.geo.lat, lon: c.geo.lon, angle: c.angle, question, tz: c.time.tzOffsetMin })
+    return buildLink({ ts: c.time.timestamp, lat: c.geo.lat, lon: c.geo.lon, angle: c.angle, question, tz: c.time.tzOffsetMin, j: c.jiaobei ? c.jiaobei.n : 0 })
+  }
+
+  function throwBlocks() {
+    if (!view || view.jiaobei.done) return
+    const n = view.jiaobei.n + 1
+    setJb(n)
+    try { history.replaceState(null, '', linkFor(settleSlip(cast, n))) } catch { /* ignore */ }
   }
 
   // 起局：先以「當下時間戳」算出結果，再用過場掃描繞盤一圈、減速停在落門
   function doCast() {
     const full = buildCast({ ts: Math.floor(Date.now() / 1000), lat, lon, angle, question, tz: new Date().getTimezoneOffset() })
     castRef.current = full
+    setJb(0)
     const reveal = () => {
       clearTimeout(timerRef.current); clearInterval(revealTimerRef.current)
       skipRef.current = null
@@ -156,6 +174,7 @@ export default function App() {
     setCast(null)
     setScanDoor(null)
     castRef.current = null
+    setJb(0)
     setStage('setup')
     setCopied(false)
     try { history.replaceState(null, '', location.pathname) } catch { /* ignore */ }
@@ -325,6 +344,9 @@ export default function App() {
                   <p className="mb-4 text-sm text-amber-100/70">{t('an_hint')}</p>
                   <Analysis cast={cast} stagger={4} />
                 </div>
+                <div className="rounded-lg border border-amber-600/30 bg-black/20 p-4">
+                  <FacingCompare compare={cast.compare} chosen={cast.facing} />
+                </div>
                 <p className="text-sm text-amber-100/60">
                   {t('poemsAtGate', { n: POEMS.filter((p) => p.doorList.includes(cast.door)).length })}
                 </p>
@@ -337,9 +359,11 @@ export default function App() {
 
             {stage === 'poem' && cast && (
               <PoemCard
-                cast={cast} question={question} copied={copied} linkCopied={linkCopied} saving={saving}
+                cast={view} question={question} copied={copied} linkCopied={linkCopied} saving={saving}
                 onCopy={copyAll} onCopyLink={copyLink} onSaveImage={saveImage} onReset={reset}
-              />
+              >
+                <JiaobeiStep jiaobei={view.jiaobei} onThrow={throwBlocks} />
+              </PoemCard>
             )}
           </div>
 
@@ -353,6 +377,7 @@ export default function App() {
                   scanDoor={scanDoor}
                   facing={cast ? cast.facing : facing}
                   casting={stage === 'casting'}
+                  marks={cast && (stage === 'plate' || stage === 'poem') ? cast.analysis.you : null}
                 />
                 {stage === 'setup' && (
                   <p className="mt-3 text-center text-xs text-amber-100/55">

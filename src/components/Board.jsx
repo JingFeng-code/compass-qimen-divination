@@ -13,7 +13,7 @@ export const PALACES = [
 export const RING_ORDER = ['休', '生', '傷', '杜', '景', '死', '驚', '開']
 export const DOOR_BY_DIR = Object.fromEntries(PALACES.filter(Boolean).map((p) => [p.dir, p.door]))
 
-export default function Board({ activeDoor, scanDoor, facing, casting }) {
+export default function Board({ activeDoor, scanDoor, facing, casting, marks }) {
   const { lang, t } = useLang()
   return (
     <div>
@@ -31,10 +31,20 @@ export default function Board({ activeDoor, scanDoor, facing, casting }) {
             )
           }
           const lit = activeDoor === p.door
-          const cls = ['door-tile', 'palace', lit ? DOOR_FX[p.door] : '', scanDoor === p.door ? 'scan-hit' : '', p.dir === facing ? 'palace-facing' : '']
+          const isYou = marks && marks.you.gua === p.gua
+          const isMatter = marks && marks.matter.gua === p.gua
+          const isVoid = marks && marks.voidPalaces.includes(p.gua)
+          const cls = ['door-tile', 'palace', lit ? DOOR_FX[p.door] : '', scanDoor === p.door ? 'scan-hit' : '', p.dir === facing ? 'palace-facing' : '', isVoid ? 'palace-void' : '']
             .filter(Boolean).join(' ')
           return (
-            <div key={p.dir} className={cls} aria-label={`${dirShort(p.dir, lang)} ${gateName(p.door, lang)}${lit ? ' *' : ''}`}>
+            <div key={p.dir} className={cls} aria-label={`${dirShort(p.dir, lang)} ${gateName(p.door, lang)}${lit ? ' *' : ''}${isYou ? ` ${t('mark_you')}` : ''}${isMatter ? ` ${t('mark_matter')}` : ''}${isVoid ? ` ${t('mark_void')}` : ''}`}>
+              {(isYou || isMatter || isVoid) && (
+                <span className="palace-marks">
+                  {isYou && <span className="mark mark-you">{t('mark_you')}</span>}
+                  {isMatter && <span className="mark mark-matter">{t('mark_matter')}</span>}
+                  {isVoid && <span className="mark mark-void">{t('mark_void')}</span>}
+                </span>
+              )}
               <span className="palace-gua">{lang === 'en' ? GUA_EN[p.gua] : p.gua} · {dirShort(p.dir, lang)}</span>
               <span className="palace-name font-brush">{p.door}</span>
               <span className="palace-q">{lang === 'en' ? gateShort(p.door, 'en') : quality(p.door, 'zh')}</span>
@@ -44,6 +54,7 @@ export default function Board({ activeDoor, scanDoor, facing, casting }) {
         })}
       </div>
       <p className="mt-2 text-center text-[11px] tracking-widest text-amber-100/40">{t('boardCaption')}</p>
+      {marks && <p className="mt-1 text-center text-[11px] text-amber-100/55">{t('marksCaption')}</p>}
     </div>
   )
 }

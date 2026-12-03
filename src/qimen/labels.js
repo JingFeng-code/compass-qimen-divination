@@ -40,3 +40,6 @@ export const GRADE_EN = { 上上: 'Great fortune', 上吉: 'Good fortune', 中�
 export const starGloss = (star, lang) => (lang === 'en' ? STAR_EN[star.code] : `天${star.code}`)
 export const deityGloss = (deity, lang) => (lang === 'en' ? DEITY_EN[deity.code] : deity.name)
 export const gradeName = (grade, lang) => (lang === 'en' ? GRADE_EN[grade] : grade)
+export const ELEMENT_EN = { 金: 'Metal', 木: 'Wood', 水: 'Water', 火: 'Fire', 土: 'Earth' }
+export const elementName = (el, lang) => (lang === 'en' ? ELEMENT_EN[el] : el)
+export const guaName = (gua, lang) => (lang === 'en' ? GUA_EN[gua] : gua)

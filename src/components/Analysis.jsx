@@ -1,6 +1,6 @@
 import { SHICHEN_NAMES, ZHI } from '../qimen/data.js'
 import { useLang } from '../i18n.jsx'
-import { ZHI_EN, dirName, gateName, starGloss, deityGloss } from '../qimen/labels.js'
+import { ZHI_EN, dirName, gateName, starGloss, deityGloss, elementName, guaName } from '../qimen/labels.js'
 
 const sgn = (n) => (n >= 0 ? `+${n}` : `${n}`)
 
@@ -46,6 +46,14 @@ export function buildRows(cast, t, lang) {
       why: t('an_star_why', {
         star: starGloss(cast.star, lang), sm: sgn(cast.star.mod), deity: deityGloss(cast.deity, lang), dm: sgn(cast.deity.mod),
       }),
+    },
+    {
+      key: 'you', title: t('you_title'),
+      value: t('you_val', { y: guaName(a.you.you.gua, lang), m: guaName(a.you.matter.gua, lang) }),
+      why: `${t('you_why', {
+        ds: a.you.dayStem, hs: a.you.hourStem, yg: guaName(a.you.you.gua, lang), mg: guaName(a.you.matter.gua, lang),
+        ye: elementName(a.you.you.element, lang), me: elementName(a.you.matter.element, lang), rel: t('rel_' + a.you.relation),
+      })} ${t('you_void', { list: a.you.voidPalaces.map((g) => guaName(g, lang)).join(lang === 'en' ? ', ' : '、') })}`,
     },
     {
       key: 'trend', title: t('an_trend'),

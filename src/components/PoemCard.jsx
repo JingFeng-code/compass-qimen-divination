@@ -4,14 +4,14 @@ import { gateName, gateShort, poemTitleEn } from '../qimen/labels.js'
 
 // 抽中的籤：古老紙質感籤紙卡（SVG 雜訊紋理、茶漬泛黃、毛邊、朱砂印）。
 // 籤詩與符記刻意保持中文；寓意與猜忌點不在此說破，交給外部 AI 解讀。
-export default function PoemCard({ cast, question, copied, linkCopied, saving, onCopy, onCopyLink, onSaveImage, onReset }) {
+export default function PoemCard({ cast, question, copied, linkCopied, saving, onCopy, onCopyLink, onSaveImage, onReset, children }) {
   const { lang, t } = useLang()
   const { poem, cipher, trend, suspicion, door } = cast
   const gateText = lang === 'en' ? `${gateShort(door, 'en')} ${door}` : gateName(door, 'zh')
   return (
     <section className="animate-fade-in space-y-5">
       <p className="text-center text-xs tracking-widest text-amber-200/70">{t('slipFalls')}</p>
-      <div className="paper-slip slip-drop mx-auto max-w-xl">
+      <div key={poem.id} className="paper-slip slip-drop mx-auto max-w-xl">
         <div className="slip-frame p-7 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -47,6 +47,8 @@ export default function PoemCard({ cast, question, copied, linkCopied, saving, o
           <p className="mt-4 text-center text-sm leading-6 ink-soft">{t('hiddenNote')}</p>
         </div>
       </div>
+
+      {children}
 
       <div className="flex flex-wrap gap-3">
         <button onClick={onCopy} className="btn-wood min-w-0 flex-1 basis-full px-3 py-3.5 text-base">
