@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { castQimen, fnv1a } from './engine.js'
 import { makeCipher, makeAiPrompt } from './cipher.js'
-import { DOORS, POEMS, POEM_TITLE_EN } from './data.js'
+import { DOORS, POEMS, POEM_TITLE_EN, SLIP_LUCK, STARS, DEITIES, FACINGS } from './data.js'
 import { STRINGS } from '../i18n.jsx'
 import { buildLink, readHash } from '../share.js'
 
@@ -78,7 +78,71 @@ describe('engine: trend and suspicion are layered, not stuck', () => {
   })
 })
 
+describe('engine: analysis record is the real derivation', () => {
+  const r = rng(5)
+  const casts = Array.from({ length: 400 }, (_, i) =>
+    castQimen({ ...BASE, date: at(Math.floor(r() * 4e8)), facing: FACINGS[i % 8], question: i % 3 ? 'q' + i : '' }))
+
+  it('terms add up to the reported trend and suspicion', () => {
+    for (const c of casts) {
+      const a = c.analysis
+      expect(a.trend.raw).toBe(a.trend.base + a.trend.residue + a.trend.facing + a.trend.starMod)
+      expect(a.trend.value).toBe(Math.min(9, Math.max(1, a.trend.raw)))
+      expect(c.trend).toBe(a.trend.value)
+      expect(a.suspicion.raw).toBe(a.suspicion.base + a.suspicion.residue + a.suspicion.trend + a.suspicion.door + a.suspicion.deityMod)
+      expect(c.suspicion).toBe(a.suspicion.value)
+      expect(c.star.name).toBe(a.star.name)
+      expect(c.deity.name).toBe(a.deity.name)
+    }
+  })
+
+  it('gate is reproduced from the recorded base door, rotation and facing offset', () => {
+    for (const c of casts) {
+      const g = c.analysis.gate
+      const p = g.rotateParts
+      expect(g.rotate).toBe((p.shichen + p.minute + p.second + p.lon2 + p.lat + p.seed3) % 8)
+      expect(DOORS[(((DOORS.indexOf(g.baseDoor) + g.rotate + g.facingOffset) % 8) + 8) % 8]).toBe(c.door)
+    }
+  })
+
+  it('the slip comes from the near-luck pool of the fallen gate', () => {
+    const lucks = new Set()
+    for (const c of casts) {
+      const s = c.analysis.slip
+      expect(s.nearIds).toContain(c.poem.id)
+      expect(s.gateIds).toEqual(expect.arrayContaining(s.nearIds))
+      expect(s.nearIds[s.index]).toBe(c.poem.id)
+      const nearest = Math.min(...s.gateIds.map((id) => Math.abs(SLIP_LUCK[id] - c.trend)))
+      expect(Math.abs(SLIP_LUCK[c.poem.id] - c.trend)).toBeLessThanOrEqual(Math.max(2, nearest))
+      lucks.add(SLIP_LUCK[c.poem.id])
+    }
+    expect(Math.min(...lucks)).toBeLessThanOrEqual(3)
+    expect(Math.max(...lucks)).toBeGreaterThanOrEqual(8)
+  })
+
+  it('outcomes range from great to doubtful, and the question hash enters the seed', () => {
+    const grades = new Set(casts.map((c) => c.grade))
+    expect(grades.has('上上') || grades.has('上吉')).toBe(true)
+    expect(grades.has('待觀') || grades.has('中平')).toBe(true)
+    const a = castQimen({ ...BASE, date: at(0), question: 'one' })
+    expect(a.analysis.question.hash).toBe(fnv1a('one'))
+    expect(castQimen({ ...BASE, date: at(0), question: ' one ' }).seed).toBe(a.seed)
+  })
+
+  it('uses every star and deity', () => {
+    expect(new Set(casts.map((c) => c.star.code)).size).toBe(STARS.length)
+    expect(new Set(casts.map((c) => c.deity.code)).size).toBe(DEITIES.length)
+  })
+})
+
 describe('slip library', () => {
+  it('every slip has a luck value 1-9', () => {
+    for (const p of POEMS) {
+      expect(SLIP_LUCK[p.id]).toBeGreaterThanOrEqual(1)
+      expect(SLIP_LUCK[p.id]).toBeLessThanOrEqual(9)
+    }
+  })
+
   it('has at least 24 slips with unique ids and complete fields', () => {
     expect(POEMS.length).toBeGreaterThanOrEqual(24)
     const ids = new Set(POEMS.map((p) => p.id))
@@ -111,8 +175,10 @@ describe('cipher and AI prompt', () => {
   const cipher = makeCipher(cast)
 
   it('cipher code carries every casting parameter', () => {
-    expect(cipher.code).toMatch(/^QM1-H:.-M:\d{2}-LON:\d-LAT:\d{1,2}-DIR:.+-GATE:.-TR:\d-SU:\d-NO:\d{2}$/)
+    expect(cipher.code).toMatch(/^QM2-H:.-M:\d{2}-LON:\d-LAT:\d{1,2}-DIR:.+-GATE:.-STAR:.-DEITY:.-TR:\d-SU:\d-NO:\d{2}$/)
     expect(cipher.code).toContain(`GATE:${cast.door}`)
+    expect(cipher.code).toContain(`STAR:${cast.star.code}`)
+    expect(cipher.code).toContain(`DEITY:${cast.deity.code}`)
     expect(cipher.code).toContain(`TR:${cast.trend}`)
     expect(cipher.code).toContain(`SU:${cast.suspicion}`)
     expect(cipher.code).toContain(`NO:${String(cast.poem.id).padStart(2, '0')}`)
@@ -122,6 +188,8 @@ describe('cipher and AI prompt', () => {
   it('English prompt is self-contained: legend, verse, code and three tasks', () => {
     const p = makeAiPrompt(cast, cipher, 'Should I sign?', 'en')
     expect(p).toContain('DECODING TABLE')
+    expect(p).toContain('- STAR:')
+    expect(p).toContain('- DEITY:')
     expect(p).toContain(cipher.code)
     for (const line of cast.poem.verse) expect(p).toContain(line)
     expect(p).toContain('Should I sign?')

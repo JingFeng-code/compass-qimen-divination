@@ -7,7 +7,7 @@ export const DOOR_INFO = {
   開: { name: '開門', element: '金', quality: '大吉', note: '門戶洞開，百事可謀，然風亦入室。' },
   休: { name: '休門', element: '水', quality: '吉', note: '休養生息，宜緩宜靜，久滯則溺。' },
   生: { name: '生門', element: '土', quality: '大吉', note: '生機勃發，所求易得，得後防失。' },
-  傷: { name: '傷門', element: '木', quality: '凶', note: '鋒刃在外，進則見血，退則存身。' },
+  傷: { name: '傷門', element: '木', quality: '凶', note: '宜守不宜攻，進則有損，退則存身。' },
   杜: { name: '杜門', element: '木', quality: '小凶', note: '閉塞不通，宜守不宜攻，密事反成。' },
   景: { name: '景門', element: '火', quality: '中平', note: '文采可觀，聲名可揚，虛火亦能焚身。' },
   死: { name: '死門', element: '土', quality: '大凶', note: '舊局當終，塞翁失馬，未必非福。' },
@@ -255,4 +255,35 @@ export const DOOR_FX = {
   景: 'fx-jing-active',    // 暖金燭火
   死: 'fx-si-active',      // 冷灰凝滯
   驚: 'fx-jing2-active',   // 琥珀電光脈動
+}
+
+// 每支籤自身的運勢（1-9）：抽籤時取「與大勢相近」者，使高大勢不抽到悲劇籤、低大勢不抽到喜慶籤。
+export const SLIP_LUCK = {
+  1: 8, 2: 7, 3: 7, 4: 8, 5: 7, 6: 6, 7: 8, 8: 9, 9: 4, 10: 5, 11: 2, 12: 5,
+  13: 5, 14: 2, 15: 8, 16: 3, 17: 5, 18: 3, 19: 3, 20: 6, 21: 6, 22: 3, 23: 9, 24: 8,
+}
+
+// 九星（簡化：以索引規則落宮；mod 為對大勢的加減）。code 為暗號用單字。
+export const STARS = [
+  { name: '天蓬', code: '蓬', mod: -1 }, { name: '天任', code: '任', mod: 1 }, { name: '天沖', code: '沖', mod: 0 },
+  { name: '天輔', code: '輔', mod: 1 }, { name: '天英', code: '英', mod: 0 }, { name: '天芮', code: '芮', mod: -1 },
+  { name: '天柱', code: '柱', mod: 0 }, { name: '天心', code: '心', mod: 1 }, { name: '天禽', code: '禽', mod: 1 },
+]
+
+// 八神（簡化：mod 為對猜忌的加減）
+export const DEITIES = [
+  { name: '值符', code: '符', mod: -1 }, { name: '螣蛇', code: '蛇', mod: 1 }, { name: '太陰', code: '陰', mod: 0 },
+  { name: '六合', code: '合', mod: -1 }, { name: '白虎', code: '虎', mod: 1 }, { name: '玄武', code: '玄', mod: 1 },
+  { name: '九地', code: '地', mod: 0 }, { name: '九天', code: '天', mod: 0 },
+]
+
+// 門 → 固定宮位（與九宮盤一致）
+export const DOOR_PALACE = {
+  開: { gua: '乾', dir: '西北' }, 休: { gua: '坎', dir: '北' }, 生: { gua: '艮', dir: '東北' }, 傷: { gua: '震', dir: '東' },
+  杜: { gua: '巽', dir: '東南' }, 景: { gua: '離', dir: '南' }, 死: { gua: '坤', dir: '西南' }, 驚: { gua: '兌', dir: '西' },
+}
+
+// 籤等（由大勢而來；寺廟慣用語）
+export function gradeOf(trend) {
+  return trend >= 9 ? '上上' : trend >= 7 ? '上吉' : trend >= 5 ? '中吉' : trend >= 3 ? '中平' : '待觀'
 }
