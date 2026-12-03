@@ -76,7 +76,7 @@ The result is computed at the click (timestamp fixed). A slip tube shakes while 
 Lacquer red-brown temple room, vermilion and gold trim, swaying lanterns, a faint incense glow, a slowly turning bagua ring, brass compass, cinnabar seal buttons, wooden copy button, calligraphy title (Ma Shan Zheng) and Noto Serif TC. Eight gate effects are pure CSS (box-shadow, pseudo-elements, keyframes).
 
 ### Void tile look (R14.2)
-`.palace-void` sets a grey ash veil (saturation and brightness filter, label colour pale grey-blue, label opacity high enough for 4.5:1). `.fu-stamp` is top-right at about 28% tile width, rotated; `.palace-void.fx-active-tile` (any lit gate class) uses a lighter filter and moves the tag to the bottom-right above the label. Caption `marksCaption` carries the legend. Display-only.
+`.palace-void` sets a grey ash veil (saturation and brightness filter, label colour pale grey-blue, label opacity high enough for 4.5:1). `.fu-stamp` is top-right at about 28% tile width, rotated; `.palace-void.palace-lit` (the lit tile) uses a lighter filter and moves the tag to the bottom-right above the label. Caption `marksCaption` carries the legend. Display-only.
 
 ## Night-temple atmosphere (R16)
 Layers, all CSS, transform and opacity only: `.night-smoke` (two fixed wisps behind the page), `.tube-smoke` (one wisp over the tube), `.lantern-ghost` (a blue-green flame child on each lantern), `.ghost-flame` (child of the lit Death or Fright tile), `.ghost-vignette` (fixed edge tint while those gates are lit), `.spirit-light` (child of a void palace), `.gauge-ghost` (suspicion >= 7) and, only while casting, two `.candle` flames and three `.spirit-mote` dots. Reduced motion: no drift, static faint glow.

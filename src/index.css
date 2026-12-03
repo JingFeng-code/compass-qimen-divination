@@ -666,8 +666,15 @@ header { position: relative; }
 .mark-you { background: #c9452f; color: #fff1d0; }
 .mark-matter { background: #3f7f6b; color: #eafff6; }
 .mark-void { background: rgba(20, 14, 8, 0.85); color: #cbbd98; border: 1px solid rgba(203, 189, 152, 0.5); }
-.palace-void { filter: saturate(0.35); border-style: dotted !important; }
-.palace-void .palace-gua, .palace-void .palace-name, .palace-void .palace-q { opacity: 0.4; }
+/* void tile: ash veil over the whole tile; glyph and label stay readable (>= 4.5:1) */
+.palace-void:not(.palace-lit) {
+  background: linear-gradient(160deg, #2a2e33, #1b1e22);
+  border: 1px dotted rgba(160, 175, 190, 0.5);
+  color: #c9d3dc;
+  box-shadow: inset 0 0 14px rgba(140, 155, 170, 0.18);
+}
+.palace-void:not(.palace-lit) .palace-gua, .palace-void:not(.palace-lit) .palace-name, .palace-void:not(.palace-lit) .palace-q { opacity: 1; color: #c9d3dc; }
+.palace-void.palace-lit { filter: saturate(0.7) brightness(0.9); }
 
 .fc-cell {
   position: relative;
@@ -1154,8 +1161,10 @@ body {
 }
 @keyframes gx-bolt { 0%, 24%, 100% { opacity: 0; } 4% { opacity: 1; } 8% { opacity: 0.15; } 12% { opacity: 0.9; } 18% { opacity: 0; } }
 
-/* void palace marker sits in the lower corner so it never covers the gate glyph */
-.fu-stamp { left: auto; top: auto; right: 3%; bottom: 3%; width: 46%; margin: 0; }
+/* void tag: small, top-right; when the tile is lit (talisman top-right) it drops to the bottom-right corner */
+.fu-stamp { left: auto; bottom: auto; right: 3%; top: 3%; width: 28%; margin: 0; }
+.palace-facing.palace-void:not(.palace-lit) .fu-stamp { top: 24px; }
+.palace-lit .fu-stamp { top: auto; bottom: 3%; }
 
 @media (prefers-reduced-motion: reduce) {
   .gx-kai, .gx-xiu::before, .gx-xiu::after, .gx-sheng::before, .gx-sheng::after, .gx-shang::before, .gx-shang::after,

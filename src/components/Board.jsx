@@ -35,7 +35,7 @@ export default function Board({ activeDoor, scanDoor, facing, casting, marks }) 
           const isYou = marks && marks.you.gua === p.gua
           const isMatter = marks && marks.matter.gua === p.gua
           const isVoid = marks && marks.voidPalaces.includes(p.gua)
-          const cls = ['door-tile', 'palace', lit ? DOOR_FX[p.door] : '', scanDoor === p.door ? 'scan-hit' : '', p.dir === facing ? 'palace-facing' : '', isVoid ? 'palace-void' : '']
+          const cls = ['door-tile', 'palace', lit ? DOOR_FX[p.door] : '', scanDoor === p.door ? 'scan-hit' : '', p.dir === facing ? 'palace-facing' : '', isVoid ? 'palace-void' : '', lit ? 'palace-lit' : '']
             .filter(Boolean).join(' ')
           return (
             <div key={p.dir} className={cls} aria-label={`${dirShort(p.dir, lang)} ${gateName(p.door, lang)}${lit ? ' *' : ''}${isYou ? ` ${t('mark_you')}` : ''}${isMatter ? ` ${t('mark_matter')}` : ''}${isVoid ? ` ${t('mark_void')}` : ''}`}>
