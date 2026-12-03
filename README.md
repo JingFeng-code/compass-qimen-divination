@@ -1,6 +1,6 @@
 # Compass Qimen Divination · 方位經緯奇門占卜
 
-A haunted-temple fortune-slip generator. Give it **a time, a place, a facing direction and a question**. It casts a simplified Qimen Dunjia ("Strange Gates") chart, lands on one of the Eight Gates, and draws one of 24 story-based slips written in archaic Chinese verse with a hidden cipher.
+A temple fortune-slip draw with a fortune-teller's reading room. Give it **a time, a place, a facing direction and a question**. It casts a simplified Qimen Dunjia ("Strange Gates") chart, shows you step by step how each input shaped the chart, lands on one of the Eight Gates, and draws one of 24 story-based slips written in archaic Chinese verse with a hidden cipher. Results range from great fortune to doubtful.
 
 The app never explains the slip. It hands you a ready-made prompt, and **any AI** (ChatGPT, Claude, Gemini, a local model) can decode the cipher and read it for you.
 
@@ -13,7 +13,7 @@ The app never explains the slip. It hands you a ready-made prompt, and **any AI*
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run test     # 15 unit tests
+npm run test     # 21 unit tests
 npm run build    # static site in dist/
 ```
 
@@ -21,24 +21,25 @@ Live demo: [jingfeng-code.github.io/compass-qimen-divination](https://jingfeng-c
 
 ## How it works
 
-1. **Heaven (time):** the exact second you press Cast. Day stem/branch, hour branch and minute all change the chart.
+1. **Heaven (time):** the exact second you shake the tube. Day stem/branch, hour branch and minute all change the chart.
 2. **Earth (place):** latitude and longitude, by GPS or by hand, become a coarse region band.
 3. **Facing:** click a direction, drag the compass, use the slider or the phone compass.
 4. **Humanity (question):** your question is part of the hash.
 5. The engine (`src/qimen/engine.js`) is **deterministic**: the same inputs give the same slip on every device. There is no `Math.random`.
-6. It outputs a fallen gate, a **trend** (1-9) and a **suspicion** (1-9), and picks one slip from those that appear under that gate.
+6. It outputs a fallen gate, a nine-star and an eight-deity on that palace, a **trend** (1-9), a **suspicion** (1-9) and a grade (上上 to 待觀), and picks one slip from those under that gate whose own luck is close to the trend.
+7. The **Reading** panel shows every step with the real numbers: day stem-branch and hour branch, place bands, facing, question hash, gate rotation, star and deity, the trend and suspicion sums, and why this slip.
 
-### Big direction right, small direction suspicious
-The overall trend follows the gate. But every slip also holds a doubtful detail: a visitor whose intent is unclear, a promise that is still empty, a rescue that might be bait. It is never plain good news.
+### Big direction and a small doubt
+The overall trend follows the gate, the star and the slip. Like a real temple slip, each one also keeps a small doubt: a visitor whose intent is unclear, a promise not yet kept, a rescue worth a second look. Good slips are allowed to be good, and doubtful ones are allowed to be doubtful.
 
 ### The cipher
 Each slip carries a seal verse and a code:
 
 ```
-QM1-H:巳-M:47-LON:6-LAT:7-DIR:南-GATE:休-TR:8-SU:5-NO:05
+QM2-H:巳-M:47-LON:6-LAT:7-DIR:南-GATE:休-STAR:任-DEITY:符-TR:8-SU:5-NO:05
 ```
 
-Hour, minute, longitude band, latitude band, facing, gate, trend, suspicion, slip number. The copied prompt includes a decoding table, so an AI needs nothing else.
+Hour, minute, longitude band, latitude band, facing, gate, star, deity, trend, suspicion, slip number. The copied prompt includes a decoding table, so an AI needs nothing else.
 
 ### One-click AI prompt
 The copy button gives: decoding table + slip story and verse + seal + code + your question + three tasks (overall fortune, points of suspicion, advice).
@@ -48,7 +49,8 @@ The copy button gives: decoding table + slip story and verse + seal + code + you
 - 24 slips, every one of the eight gates has at least 2 different stories
 - Eight Gates chart (3x3) with a distinct colour and motion for each gate
 - Interactive compass (click, drag, slider, phone compass)
-- Casting ceremony, nine-segment gauges, aged-paper slip card
+- Temple look: lacquer and gold, lanterns, a bamboo slip tube that shakes while your inputs are read out
+- Visible reading of the chart, nine-segment gauges, aged-paper slip card
 - English / Chinese toggle (top right). Verses stay Chinese. Each slip has an English title
 - Save the slip as a PNG, copy a link that reproduces the same slip anywhere
 - Reduced-motion support, 390px mobile layout
@@ -78,4 +80,4 @@ MIT. See `LICENSE`.
 
 ---
 
-**中文簡介：** 輸入時間、經緯度、面朝方位與所問之事，起一局簡化奇門遁甲，落入八門之一，抽出 24 支故事籤中的一支。籤詩帶有暗號，介面不說破，一鍵複製「籤詩＋暗號＋解籤提示詞」，交給任何 AI 解讀。純前端，無後端，無內建 LLM。右上角可切換 EN / 中。僅供娛樂，非醫療、法律或投資建議。
+**中文簡介：** 輸入時間、經緯度、面朝方位與所問之事，搖籤筒起一局簡化奇門遁甲，並逐步顯示每項輸入如何影響盤面（九星、八神、大勢、猜忌、為何抽到這支籤），落入八門之一，抽出 24 支故事籤中的一支，吉凶有高有低。籤詩帶有暗號，介面不說破，一鍵複製「籤詩＋暗號＋解籤提示詞」，交給任何 AI 解讀。純前端，無後端，無內建 LLM。右上角可切換 EN / 中。僅供娛樂，非醫療、法律或投資建議。

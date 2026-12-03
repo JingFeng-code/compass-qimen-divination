@@ -1,4 +1,6 @@
-# Demo video script (about 2:45, hard limit 3:00)
+# Demo video script
+
+Note: the recorded video predates the temple redesign (v3.0: lacquer theme, slip tube, visible analysis). Re-record before relying on it. The table below still matches the flow; press Shake the Tube instead of Cast. (about 2:45, hard limit 3:00)
 
 The finished recording is `docs/compass-qimen-divination-demo.mp4` (2:49.76, 1920x1080, English narration and captions). It uses the live app and the public GitHub pages. It was recorded on commit `6a36210` on 2026-12-02.
 
